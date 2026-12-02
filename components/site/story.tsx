@@ -5,7 +5,8 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Glass } from "@/components/ui/liquid-glass";
 import { Logo } from "@/components/site/header";
-import { STORE_URL } from "@/lib/catalog";
+import Link from "next/link";
+import { COMPANY } from "@/lib/site-info";
 
 export function NewChapter() {
   return (
@@ -62,7 +63,7 @@ export function Manifesto() {
   );
 }
 
-const POLICIES = [
+const LEGAL = [
   ["Privacy Policy", "/policies/privacy-policy"],
   ["Termini di servizio", "/policies/terms-of-service"],
   ["Spedizioni", "/policies/shipping-policy"],
@@ -111,14 +112,15 @@ export function Footer() {
 
         <div className="mt-20 grid gap-8 border-t border-white/10 py-10 text-[11px] text-white/50 md:grid-cols-[1fr_auto] md:items-end">
           <nav aria-label="Informazioni legali" className="flex flex-wrap gap-x-6 gap-y-2 uppercase tracking-[0.14em]">
-            {POLICIES.map(([label, href]) => (
-              <a key={href} href={`${STORE_URL}${href}`} className="hover:text-white">{label}</a>
+            {LEGAL.map(([label, href]) => (
+              <Link key={href} href={href} className="hover:text-white">{label}</Link>
             ))}
+            <a href={`mailto:${COMPANY.email}`} className="hover:text-white">{COMPANY.email}</a>
           </nav>
           <p className="leading-relaxed md:text-right">
             © 22ndworld. All Rights Reserved
             <br />
-            DADDATO OPERATIONS S.R.L. · Via dell&apos;Unione Europea 62, 76121 Barletta (BT), Italia · P.IVA IT08989210722
+            {COMPANY.name} · {COMPANY.address} · P.IVA {COMPANY.vat}
           </p>
         </div>
       </div>

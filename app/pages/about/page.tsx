@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Manifesto } from "@/components/site/story";
+
+export const metadata: Metadata = { title: "About — 22ND" };
+
+export default function AboutPage() {
+  return (
+    <main>
+      <section className="relative isolate flex min-h-[70svh] items-end overflow-hidden bg-ink px-4 pb-12 pt-40 text-white sm:px-8">
+        <Image src="/brand/hero-wall.jpg" alt="Campagna Twenty Second" fill priority sizes="100vw" className="-z-20 object-cover object-[50%_40%] opacity-70" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(25_25_25/0.4),rgb(25_25_25/0.85))]" />
+        <div className="mx-auto w-full max-w-[1440px]">
+          <p className="label text-white/70">About</p>
+          <h1 className="display mt-4 text-[clamp(4rem,14vw,13rem)]">22nd<span className="text-sky">.</span></h1>
+        </div>
+      </section>
+      <Manifesto />
+    </main>
+  );
+}

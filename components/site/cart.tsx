@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { Minus, Plus, X, Gift } from "lucide-react";
 import { Glass } from "@/components/ui/liquid-glass";
 import { SHIPPING_NOTE, formatPrice } from "@/lib/catalog";
+import { FREE_SHIPPING_IT } from "@/lib/site-info";
 import { cn } from "@/lib/utils";
 
 export interface CartLine {
@@ -191,7 +192,10 @@ function CartDrawer() {
             <span className="label text-muted-foreground">Subtotale</span>
             <span className="display text-3xl tabular-nums">{formatPrice(subtotal)}</span>
           </div>
-          <p className="text-[11px] text-muted-foreground">{SHIPPING_NOTE}</p>
+          <p className="text-[11px] text-muted-foreground">
+            {SHIPPING_NOTE}{" "}
+            {subtotal >= FREE_SHIPPING_IT ? "Spedizione gratuita in Italia." : `Spedizione gratuita in Italia per ordini superiori a ${formatPrice(FREE_SHIPPING_IT)}.`}
+          </p>
           <button
             type="button"
             disabled={!lines.length}

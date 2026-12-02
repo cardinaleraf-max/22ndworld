@@ -9,10 +9,10 @@ import { useCart } from "@/components/site/cart";
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  { href: "/#rail", label: "First Drop" },
-  { href: "/#shop", label: "Shop" },
-  { href: "/#accessori", label: "Accessori" },
-  { href: "/#about", label: "About" },
+  { href: "/collections/first-drop", label: "First Drop" },
+  { href: "/collections/all", label: "Shop" },
+  { href: "/collections/accessories", label: "Accessori" },
+  { href: "/pages/about", label: "About" },
 ];
 
 export function Logo({ className }: { className?: string }) {

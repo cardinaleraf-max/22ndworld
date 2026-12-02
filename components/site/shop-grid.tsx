@@ -130,39 +130,61 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
   );
 }
 
-export function ShopGrid() {
+export function ShopGrid({
+  eyebrow = "The Everyday Edit · 22ND — Everyday uniform",
+  title = ["Everyday", "uniform"],
+  only,
+  as: Heading = "h2",
+  className,
+}: {
+  eyebrow?: string;
+  title?: string[];
+  /** limita la griglia a queste categorie (pagina collezione) */
+  only?: CategoryId[];
+  as?: "h1" | "h2";
+  className?: string;
+}) {
   const [cat, setCat] = React.useState<CategoryId>("all");
-  const list = FAMILIES.filter((f) => cat === "all" || f.category === cat);
+  const pool = FAMILIES.filter((f) => !only || only.includes(f.category));
+  const tabs = CATEGORIES.filter((c) => c.id === "all" || pool.some((f) => f.category === c.id));
+  const list = pool.filter((f) => cat === "all" || f.category === cat);
+  const count = list.reduce((n, f) => n + f.variants.length, 0);
   return (
-    <section id="shop" className="relative scroll-mt-28 bg-background py-24 sm:py-32">
+    <section id="shop" className={cn("relative scroll-mt-28 bg-background py-24 sm:py-32", className)}>
       <span id="accessori" className="absolute top-0" aria-hidden />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="reveal">
-            <p className="label mb-4 text-muted-foreground">The Everyday Edit · 22ND — Everyday uniform</p>
-            <h2 className="display text-[clamp(3rem,9vw,8.5rem)]">
-              Everyday
-              <br />
-              uniform<span className="text-sky">.</span>
-            </h2>
+            <p className="label mb-4 text-muted-foreground">{eyebrow} · {count} prodotti</p>
+            <Heading className="display text-[clamp(3rem,9vw,8.5rem)]">
+              {title.map((line, i) => (
+                <React.Fragment key={line}>
+                  {i > 0 && <br />}
+                  {line}
+                  {i === title.length - 1 && <span className="text-sky">.</span>}
+                </React.Fragment>
+              ))}
+            </Heading>
           </div>
-          <Glass refract className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto rounded-full p-1.5 sm:mx-0 sm:w-fit" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.75)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.5)" }} role="tablist" aria-label="Categorie">
-            {CATEGORIES.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                role="tab"
-                aria-selected={cat === c.id}
-                onClick={() => setCat(c.id)}
-                className={cn(
-                  "shrink-0 rounded-full px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] transition-colors duration-300",
-                  cat === c.id ? "bg-ink text-white" : "text-foreground/70 hover:text-foreground",
-                )}
-              >
-                {c.label}
-              </button>
-            ))}
-          </Glass>
+          {tabs.length > 2 && (
+            <Glass refract className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto rounded-full p-1.5 sm:mx-0 sm:w-fit" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.75)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.5)" }} role="tablist" aria-label="Categorie">
+              {tabs.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={cat === c.id}
+                  onClick={() => setCat(c.id)}
+                  className={cn(
+                    "shrink-0 rounded-full px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] transition-colors duration-300",
+                    cat === c.id ? "bg-ink text-white" : "text-foreground/70 hover:text-foreground",
+                  )}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </Glass>
+          )}
         </div>
 
         <div className="mt-14 grid grid-cols-2 gap-x-3 gap-y-12 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4">

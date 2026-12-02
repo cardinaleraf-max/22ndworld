@@ -22,8 +22,20 @@ python3 scripts/process_assets.py    # ritagli trasparenti senza aloni -> public
 
 `scripts/cutout.py` rimuove lo sfondo `#f6f6f6` delle foto e "pulisce" il bordo (niente aloni bianchi).
 
+## Pagine
+
+- `/` home · `/collections/all|first-drop|accessories` · `/products/<handle>` (78 schede)
+- `/pages/about` · `/pages/modulo-reso` · `/policies/<privacy-policy|terms-of-service|shipping-policy|contact-information|refund-policy>`
+
+## Archivio
+
+- `archive/originals/`: tutte le foto originali del sito a piena risoluzione (`python3 scripts/archive_originals.py`).
+- `scripts/data/`: dati letti dalle schede prodotto originali. `python3 scripts/build_product_pages.py` rigenera gallerie e schede.
+- `content/policies/*.md`: incollare qui i testi legali integrali.
+- `CLAUDE.md`: memoria del progetto (decisioni, regole, cose da fare).
+
 ## Da collegare
 
 - Checkout e varianti reali: Shopify Storefront API (ora il carrello è locale).
-- Taglie: XS–XL di default, da allineare al catalogo.
+- Descrizioni complete e disponibilità per taglia (export CSV / Storefront API).
 - Newsletter: da collegare al servizio email usato dal negozio.
