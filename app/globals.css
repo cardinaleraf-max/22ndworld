@@ -49,6 +49,9 @@
 }
 
 :root {
+  /* riserva se lo script non gira: sostituite subito da valori fissi in px */
+  --vh: 1svh;
+  --vhl: 1lvh;
   --font-brand: "SF Mono", ui-monospace, var(--font-mono-fallback), monospace;
   --font-display-stack: var(--font-archivo), "Arial Black", sans-serif;
 
@@ -197,6 +200,20 @@ html[data-refract] .lg-refract .lg-glass {
 }
 .lg-flat {
   box-shadow: none;
+}
+
+/* Mobile: sfocatura più leggera (costa meno a ogni frame di scroll) */
+@media (pointer: coarse) {
+  .lg { --lg-blur: 12px; }
+}
+/* vetro "pieno" per elementi piccoli sopra sfondi statici: niente backdrop-filter */
+.lg-solid .lg-glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.lg-solid {
+  --lg-tint-top: rgb(255 255 255 / 0.92) !important;
+  --lg-tint-bottom: rgb(255 255 255 / 0.82) !important;
 }
 
 /* bottone vetro: pressione "liquida" */

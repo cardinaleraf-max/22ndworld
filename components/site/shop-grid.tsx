@@ -57,7 +57,7 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
           <Glass
             refract
             className={cn(
-              "pointer-events-auto flex items-center overflow-hidden transition-[width,border-radius] duration-500 ease-out-quint",
+              "lg-solid pointer-events-auto flex items-center overflow-hidden transition-[width,border-radius] duration-500 ease-out-quint",
               picking ? "w-full rounded-[20px]" : "w-12 rounded-full",
             )}
             style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.55)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.3)" }}

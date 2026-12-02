@@ -131,7 +131,7 @@ function CartDrawer() {
   if (!mounted) return null;
 
   return createPortal(
-    <div className={cn("fixed inset-0 z-[70]", open ? "pointer-events-auto" : "pointer-events-none")} aria-hidden={!open}>
+    <div className={cn("fixed inset-0 z-[70] overflow-hidden", open ? "pointer-events-auto" : "pointer-events-none")} aria-hidden={!open}>
       <div className={cn("absolute inset-0 bg-ink/25 backdrop-blur-[2px] transition-opacity duration-500", open ? "opacity-100" : "opacity-0")} onClick={() => setOpen(false)} />
       <Glass
         as="aside"

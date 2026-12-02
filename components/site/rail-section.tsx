@@ -29,7 +29,7 @@ function BuyBar({ index }: { index: number }) {
           </div>
           <div className="flex flex-col items-end gap-1.5">
             <SizeGuideLink />
-            <Link href={v.url} className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Scheda completa</Link>
+            <Link href={v.url} className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"><span className="sm:hidden">Scheda</span><span className="hidden sm:inline">Scheda completa</span></Link>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
@@ -77,7 +77,9 @@ export function RailSection() {
           </h2>
         </div>
         <p className="reveal max-w-[34ch] pb-2 text-[13px] leading-relaxed text-muted-foreground">
-          Passa sopra ai capi per girarli, trascina una gruccia, apri un pezzo per vedere il retro. Colori, carattere e street culture.
+          <span className="[@media(pointer:coarse)]:hidden">Passa sopra ai capi per girarli, trascina una gruccia, apri un pezzo per vedere il retro.</span>
+          <span className="hidden [@media(pointer:coarse)]:inline">Scorri la rella col dito: tocca un capo per portarlo al centro, toccalo ancora per aprirlo e vedere il retro.</span>{" "}
+          Colori, carattere e street culture.
         </p>
       </div>
 

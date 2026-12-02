@@ -58,7 +58,9 @@ export function GlassDefs() {
     // backdrop + filter SVG funziona bene solo su Chromium: lì attiviamo la rifrazione.
     const ua = navigator.userAgent;
     const chromium = /Chrome\//.test(ua) && !/Firefox\//.test(ua);
-    if (chromium) document.documentElement.dataset.refract = "";
+    // Su telefoni e tablet (puntatore touch) la distorsione SVG è troppo pesante: resta il vetro sfocato.
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (chromium && finePointer) document.documentElement.dataset.refract = "";
   }, []);
   return (
     <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }} focusable="false">

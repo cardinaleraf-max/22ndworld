@@ -48,3 +48,5 @@ Sito nuovo: Next.js 16 (cacheComponents attivo) + Tailwind 4 + shadcn, pubblicat
 - Schede prodotto interne per tutte le 78 varianti con 242 foto originali; nessun link al sito vecchio.
 - Pagine collezioni, policy, modulo reso, about. Archivio foto originali nel repo.
 - Scheda prodotto: "Altri colori" in griglia su desktop (tutti visibili), carosello con frecce su mobile.
+- Mobile: altezze schermo fisse (skill schermo-stabile, `--vh`), vetro più leggero su touch (niente distorsione SVG, blur 12px, bottoni card pieni), orologio hero a 12 fps su touch.
+- Rella touch: swipe veloce scorre più capi, effetto elastico ai bordi, il tocco ferma l'autoplay, tocco su capo laterale lo porta al centro e tocco sul centrale lo apre; dettaglio mobile non più coperto dalla barra d'acquisto.

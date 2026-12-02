@@ -20,7 +20,7 @@ export function SizeGuideLink({ className }: { className?: string }) {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={className ?? "text-[11px] uppercase tracking-[0.14em] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"}>
+      <button type="button" onClick={() => setOpen(true)} className={className ?? "whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"}>
         Size guide
       </button>
       {open && createPortal(

@@ -11,7 +11,7 @@ import { COMPANY } from "@/lib/site-info";
 export function NewChapter() {
   return (
     <section className="relative isolate overflow-hidden bg-ink px-3 py-3 sm:px-4">
-      <div className="relative min-h-[88svh] overflow-hidden rounded-[32px]">
+      <div className="relative min-h-[calc(var(--vh)*88)] overflow-hidden rounded-[32px]">
         <Image
           src="/brand/new-chapter.jpg"
           alt="Poster Twenty Second con hoodie bordeaux, tenuto davanti a un muro di graffiti"

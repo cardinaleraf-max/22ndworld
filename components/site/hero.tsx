@@ -18,7 +18,10 @@ function Timecode() {
       const ff = Math.floor((d.getMilliseconds() / 1000) * 25);
       if (ref.current) ref.current.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${reduce ? "" : `:${pad(ff)}`}`;
     };
+    // Su touch aggiorniamo ~12 volte al secondo invece che a ogni frame: il vetro dietro non va ridisegnato 60 volte al secondo.
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
     if (reduce) { tick(); interval = window.setInterval(tick, 1000); }
+    else if (coarse) { tick(); interval = window.setInterval(tick, 80); }
     else { const loop = () => { tick(); raf = requestAnimationFrame(loop); }; loop(); }
     return () => { cancelAnimationFrame(raf); clearInterval(interval); };
   }, []);
@@ -27,7 +30,7 @@ function Timecode() {
 
 export function Hero() {
   return (
-    <section id="hero" className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-white">
+    <section id="hero" className="relative isolate flex min-h-[calc(var(--vh)*100)] flex-col justify-end overflow-hidden bg-ink text-white">
       <Image
         src="/brand/hero-wall.jpg"
         alt="Campagna Twenty Second: poster su un muro con capi 22ND in tutti i colori"

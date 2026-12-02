@@ -844,9 +844,13 @@ export function ClothingRailHero({
           s.free = now + 900;
           kick();
         } else if (live.current.size.carousel) {
-          p.swipe = dx;
-          const xs = targets(live.current.size.h, live.current.size.width, true, live.current.active ?? live.current.carouselIndex);
-          for (let i = 0; i < live.current.count; i++) s.tx[i] = (xs[i] ?? 0) + dx;
+          // 22ND: resistenza elastica oltre il primo e l'ultimo capo
+          const centre = live.current.active ?? live.current.carouselIndex;
+          const atEdge = (centre === 0 && dx > 0) || (centre === live.current.count - 1 && dx < 0);
+          const drag = atEdge ? dx * 0.35 : dx;
+          p.swipe = drag;
+          const xs = targets(live.current.size.h, live.current.size.width, true, centre);
+          for (let i = 0; i < live.current.count; i++) s.tx[i] = (xs[i] ?? 0) + drag;
           kick();
         }
       }
@@ -868,6 +872,7 @@ export function ClothingRailHero({
     const hit = nearest(event.clientX, event.clientY);
     const now = performance.now();
     pendingOpen.current = -1;
+    if (event.pointerType !== "mouse") stop(); // 22ND: il tocco ferma subito l'autoplay
     pointer.current = { id: event.pointerId, index: hit ?? -1, x: event.clientX, y: event.clientY, t: now, moved: false, kind: event.pointerType, swipe: 0, lastX: event.clientX, lastT: now, v: 0 };
   };
 
@@ -887,16 +892,23 @@ export function ClothingRailHero({
     if (p.moved && live.current.size.carousel) {
       const dx = event.clientX - p.x;
       const current = live.current.active ?? live.current.carouselIndex;
-      const step = Math.abs(dx) > 40 || Math.abs(p.v) > 0.45 ? (dx < 0 ? 1 : -1) : 0;
+      // 22ND: lo swipe veloce scorre più capi (distanza + slancio), quello corto ne sposta uno
+      const itemW = Math.max(60, footprint(live.current.size.h, REST, live.current.sideWidths[current]) + live.current.size.h * GAP);
+      let step = -Math.round((dx + p.v * 220) / itemW);
+      if (step === 0 && (Math.abs(dx) > 28 || Math.abs(p.v) > 0.35)) step = dx < 0 ? 1 : -1;
+      step = clamp(step, -4, 4);
       pointer.current.swipe = 0;
-      choose(clamp(current + step, 0, live.current.count - 1));
+      const next = clamp(current + step, 0, live.current.count - 1);
+      if (next !== current) navigator.vibrate?.(8);
+      choose(next);
       for (let i = 0; i < live.current.count; i++) impulse(i, clamp(-p.v * 22, -30, 30));
       return;
     }
     if (cancelled || p.moved || p.index < 0) return;
     stop();
     const touch = p.kind !== "mouse";
-    if (touch && live.current.active !== p.index) choose(p.index);
+    const front = live.current.size.carousel ? (live.current.active ?? live.current.carouselIndex) : live.current.active;
+    if (touch && front !== p.index) choose(p.index);
     else pendingOpen.current = p.index;
   };
 
@@ -942,7 +954,7 @@ export function ClothingRailHero({
         data-stage
         role="group"
         aria-label={heading ?? "Clothing rail"}
-        className="relative mt-5 w-full touch-pan-y select-none"
+        className="relative mt-5 w-full touch-pan-y select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]"
         style={{ height: Math.round(railY + h * bottom + h * 0.05 + 12), overflowX: "clip" }}
         onPointerMove={onPointerMove}
         onPointerDown={onPointerDown}
@@ -1177,8 +1189,8 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
   };
 
   const stage = (
-    <div ref={figureRef} className="relative mx-auto aspect-[200/310] h-[min(62vh,560px)] max-h-full origin-top">
-      <div aria-hidden="true" className="absolute left-1/2 top-[-40vh] h-[40vh] w-[3px] -translate-x-1/2 rounded-full" style={{ background: "linear-gradient(to right, color-mix(in oklab, var(--color-muted-foreground) 50%, white), var(--color-muted-foreground), color-mix(in oklab, var(--color-muted-foreground) 50%, black))", top: `calc(-40vh + ${(HOOK_TOP / VB_H) * 100}%)` }} />
+    <div ref={figureRef} className="relative mx-auto aspect-[200/310] h-[min(calc(var(--vh)*44),560px)] max-h-full origin-top md:h-[min(calc(var(--vh)*62),560px)]">
+      <div aria-hidden="true" className="absolute left-1/2 top-[calc(var(--vh)*-40)] h-[calc(var(--vh)*40)] w-[3px] -translate-x-1/2 rounded-full" style={{ background: "linear-gradient(to right, color-mix(in oklab, var(--color-muted-foreground) 50%, white), var(--color-muted-foreground), color-mix(in oklab, var(--color-muted-foreground) 50%, black))", top: `calc(var(--vh) * -40 + ${(HOOK_TOP / VB_H) * 100}%)` }} />
       <div
         className="absolute inset-0 cursor-grab touch-pan-y active:cursor-grabbing"
         style={{ perspective: "1400px" }}
@@ -1202,7 +1214,7 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
   );
 
   return createPortal(
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-6 text-foreground" onKeyDown={onKeyDown}>
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-6 pb-56 text-foreground md:items-center md:pb-6" onKeyDown={onKeyDown}>
       <div aria-hidden="true" className={`absolute inset-0 bg-background/90 backdrop-blur-xl transition-opacity duration-300 motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`} onClick={dismiss} />
       <button ref={closeRef} type="button" onClick={dismiss} className={`absolute right-5 top-5 z-10 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium tracking-wide text-muted-foreground outline-none transition-[opacity,color] duration-300 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`}>
         {labels.close}
