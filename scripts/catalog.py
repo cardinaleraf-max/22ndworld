@@ -80,3 +80,17 @@ P = [
  ("boxer","Verde Menta","boxer-popeline-man-verde-menta-mint-green-f5ttuabe061-087","F5TTMABE050-sky-A_1024x1024_1ef76d03-db3f-437a-9949-eaef0b96e783.png?v=1786014252",39,False),
  ("boxer","Bordeaux","boxer-popeline-man-bordeaux-f5ttuabe061-177","F5TTUABE061-BORDEUAX-RETRO.png?v=1786014451",39,False),
 ]
+
+# Etichette colore come sul sito (dalle schede prodotto / 1:1 dall'URL)
+LABELS = {
+ "off-white":"OFF WHITE","nero-black":"NERO/BLACK","crema-cream":"CREMA/CREAM","cielo-sky":"CIELO/SKY","rosa-pink":"ROSA/PINK",
+ "grigio-grey":"GRIGIO/GREY","bordeaux":"BORDEAUX","blu-blue":"BLU/BLUE","verde-green":"VERDE/GREEN","tiffany":"TIFFANY",
+ "tabacco-tobacco":"TABACCO/TOBACCO","grigio-melange-melange-gray":"GRIGIO MELANGE/MELANGE GRAY","sangria":"SANGRIA",
+ "cioccolato-chocolate":"CIOCCOLATO/CHOCOLATE","var-unica-only-variant":"VAR. UNICA/ONLY VARIANT","bianco-white":"BIANCO/WHITE",
+ "verde-menta-mint-green":"VERDE MENTA/MINT GREEN",
+ "sky-off-white":"SKY-OFF WHITE","crema-celeste":"CREMA-CELESTE","grigio-celeste":"GRIGIO-CELESTE","verde-bianco":"VERDE-BIANCO",
+ "rosa-bianco":"ROSA-BIANCO","bordeaux-celeste":"BORDEAUX-CELESTE","blu-celeste":"BLU-CELESTE","tiffany-off-white":"TIFFANY-OFF WHITE",
+ "tabacco-off-white":"TABACCO-OFF WHITE","nero-bianco-black-white":"NERO-BIANCO/BLACK-WHITE",
+}
+def label(handle):
+    return LABELS[max((k for k in LABELS if f"-{k}-" in handle), key=len)]

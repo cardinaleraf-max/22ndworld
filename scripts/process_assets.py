@@ -17,6 +17,7 @@ def load_flat(path):
     return im.convert("RGB")
 
 from cutout import cut, place
+from catalog import label
 from concurrent.futures import ProcessPoolExecutor
 
 # 1) Cut-out trasparenti di tutti i prodotti (griglia shop): 900x1125 (4:5)
@@ -64,4 +65,5 @@ if __name__ == "__main__":
     for p in manifest:
         p["swatch"] = swatch(os.path.join(RAW, p["back"] if p["family"] in ("beanie", "socks") else (p["front"] or p["back"])))
         p["rail"] = p["handle"] in RAIL
+        p["color"] = label(p["handle"])
     json.dump(manifest, open(os.path.join(HERE, "..", "lib", "catalog.json"), "w"), indent=1, ensure_ascii=False)

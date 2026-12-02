@@ -4,7 +4,7 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import { Minus, Plus, X, Gift } from "lucide-react";
 import { Glass } from "@/components/ui/liquid-glass";
-import { formatPrice } from "@/lib/catalog";
+import { SHIPPING_NOTE, formatPrice } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
 export interface CartLine {
@@ -171,7 +171,7 @@ function CartDrawer() {
               <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5">
                 <div>
                   <p className="truncate text-[13px] font-semibold text-foreground">{line.name}</p>
-                  <p className="text-xs text-muted-foreground">{line.color} · Taglia {line.size}</p>
+                  <p className="text-[11px] uppercase text-muted-foreground">{line.color} / {line.size}</p>
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1 rounded-full bg-foreground/5 p-0.5">
@@ -191,6 +191,7 @@ function CartDrawer() {
             <span className="label text-muted-foreground">Subtotale</span>
             <span className="display text-3xl tabular-nums">{formatPrice(subtotal)}</span>
           </div>
+          <p className="text-[11px] text-muted-foreground">{SHIPPING_NOTE}</p>
           <button
             type="button"
             disabled={!lines.length}

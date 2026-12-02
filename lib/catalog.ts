@@ -30,22 +30,36 @@ export interface Family {
   variants: Variant[];
 }
 
-const APPAREL = ["XS", "S", "M", "L", "XL"];
-const ONE = ["Unica"];
+// Dati presi dalle schede prodotto di 22ndworld.com (titoli, descrizioni, taglie, composizione: testo originale).
+// Le descrizioni complete arriveranno da Shopify quando colleghiamo la Storefront API.
+const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+const ONE = ["Taglia Unica"];
 
 const META: Record<FamilyId, Omit<Family, "id" | "variants">> = {
-  tee: { name: "T-Shirt Boxy con Logo Ricamato", category: "top", kind: "tee", description: "T-shirt in jersey di cotone con boxy fit: vestibilità ampia e rilassata, logo 22ND ricamato sul petto.", details: ["Jersey di cotone", "Boxy fit", "Logo ricamato"], sizes: APPAREL },
-  crew: { name: "Felpa Girocollo dal Fit Boxy", category: "felpe", kind: "knit", description: "Felpa girocollo unisex dal fit boxy, con polsini e fondo a costine e logo 22ND ricamato sul petto.", details: ["Unisex", "Boxy fit", "Logo ricamato"], sizes: APPAREL },
-  hoodie: { name: "Boxy Fit Hoodie", category: "hoodie", kind: "hoodie", description: "Felpa con cappuccio unisex dal fit boxy, tasca a marsupio e logo 22ND ricamato.", details: ["Unisex", "Boxy fit", "Tasca a marsupio"], sizes: APPAREL },
-  zip: { name: "Zip Hoodie", category: "hoodie", kind: "hoodie", description: "Felpa con cappuccio e zip intera, fit boxy, tasche frontali e logo 22ND ricamato.", details: ["Unisex", "Zip intera", "Logo ricamato"], sizes: APPAREL },
-  cuffed: { name: "Cuffed Joggers", category: "pantaloni", kind: "tee", description: "Jogger unisex con elastico in vita e fondo a costine.", details: ["Unisex", "Fondo a costine", "Elastico in vita"], sizes: APPAREL },
-  wide: { name: "Wide Legs Joggers", category: "pantaloni", kind: "tee", description: "Pantalone dalla gamba ampia con elastico in vita, coordinato con felpe e hoodie.", details: ["Unisex", "Gamba ampia", "Elastico in vita"], sizes: APPAREL },
-  shirt: { name: "Camicia in Popeline", category: "top", kind: "shirt", description: "Camicia a maniche lunghe in popeline di cotone.", details: ["Popeline di cotone", "Maniche lunghe"], sizes: APPAREL },
-  beanie: { name: "Beanie in Lana 22ND", category: "accessori", kind: "tee", description: "Berretto in maglia con logo 22ND in jacquard. Made in Italy.", details: ["Made in Italy", "Logo jacquard"], sizes: ONE },
-  socks: { name: "Calza Bipack", category: "accessori", kind: "tee", description: "Confezione da due paia di calze con logo 22ND.", details: ["2 paia", "Logo 22ND"], sizes: ONE },
-  bandana: { name: "Bandana Logo", category: "accessori", kind: "tee", description: "Bandana con motivo paisley e logo 22ND al centro.", details: ["Paisley", "Logo 22ND"], sizes: ONE },
-  boxer: { name: "Boxer in Popeline", category: "accessori", kind: "tee", description: "Boxer in popeline con elastico logato TWENTYsecond.", details: ["Popeline", "Elastico logato"], sizes: APPAREL },
+  tee: { name: "T-Shirt Boxy con Logo Ricamato", category: "top", kind: "tee", description: "Questa t-shirt in jersey di cotone con boxy fit offre una vestibilità ampia e rilassata.", details: ["100% CO", "MADE IN ITALY"], sizes: SIZES },
+  crew: { name: "Felpa Girocollo dal Fit Boxy", category: "felpe", kind: "knit", description: "Felpa girocollo con boxy fit offre un look moderno e rilassato, arricchito da rifiniture a costina per una vestibilità perfetta.", details: ["100% CO"], sizes: SIZES },
+  hoodie: { name: "Boxy Fit Hoodie", category: "hoodie", kind: "hoodie", description: "Scopri la combinazione perfetta di stile e comfort con questa felpa con cappuccio dal design boxy fit strutturato.", details: ["100% CO"], sizes: SIZES },
+  zip: { name: "Zip Hoodie", category: "hoodie", kind: "hoodie", description: "Felpa zip con cappuccio boxy fit, offre un look moderno e rilassato, arricchito da rifiniture a costina per una vestibilità perfetta.", details: ["100% CO"], sizes: SIZES },
+  cuffed: { name: "Cuffed Joggers", category: "pantaloni", kind: "tee", description: "Con un design moderno a gamba aperta e una cintura elasticizzata in vita e sul fondo della gamba per il massimo comfort.", details: ["100% CO"], sizes: SIZES },
+  wide: { name: "Wide Legs Joggers", category: "pantaloni", kind: "tee", description: "Con un design moderno a gamba aperta e vita elasticizzata per il massimo comfort, questo jogger offre una lunghezza ideale che si poggia perfettamente sulle sneaker.", details: ["100% CO"], sizes: SIZES },
+  shirt: { name: "Camicia In Popeline", category: "top", kind: "shirt", description: "Camicia a maniche lunghe in popeline di cotone, caratterizzata da un pattern a righe verticali in tonalità azzurre.", details: ["100% CO"], sizes: SIZES },
+  beanie: { name: "Beanie in Lana 22ND", category: "accessori", kind: "tee", description: "Cappello beanie in lana con logo jaquard a contrasti sul fronte.", details: ["100% CO", "MADE IN ITALY"], sizes: ONE },
+  socks: { name: "Calza Bipack 22nd", category: "accessori", kind: "tee", description: "Calza in cotone con logo jaquard a contrasto.", details: ["100% CO", "MADE IN ITALY"], sizes: ["41/45"] },
+  bandana: { name: "Bandana Logo", category: "accessori", kind: "tee", description: "Bandana quadrata in tessuto leggero con stampa all-over.", details: [], sizes: ONE },
+  boxer: { name: "Boxer In Popeline 22nd", category: "accessori", kind: "tee", description: "Realizzato in morbido popeline di cotone, questo boxer offre leggerezza, traspirabilità e massimo comfort per l'uso quotidiano.", details: [], sizes: SIZES },
 };
+
+/** Guida taglie del sito (uguale su tutte le schede). */
+export const SIZE_GUIDE = {
+  sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+  rows: [
+    { label: "Torace (cm)", values: [88, 92, 96, 100, 104, 106] },
+    { label: "Vita (cm)", values: [76, 80, 84, 88, 92, 96] },
+    { label: "Bacino (cm)", values: [92, 96, 100, 104, 108, 112] },
+  ],
+};
+
+export const SHIPPING_NOTE = "Iva inclusa. Costo di spedizione calcolato al checkout.";
 
 const ORDER: FamilyId[] = ["crew", "hoodie", "zip", "tee", "wide", "cuffed", "shirt", "beanie", "bandana", "socks", "boxer"];
 
@@ -79,8 +93,8 @@ export const CATEGORIES: { id: CategoryId; label: string }[] = [
   { id: "accessori", label: "Accessori" },
 ];
 
-export const formatPrice = (value: number) =>
-  new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", minimumFractionDigits: value % 1 ? 2 : 0 }).format(value);
+/** Formato prezzi del sito: "€39,00". */
+export const formatPrice = (value: number) => `€${value.toFixed(2).replace(".", ",")}`;
 
 const RAIL_ORDER = [
   "jersey-t-shirt-unisex-off-white-f4ttmath004-002",

@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import ClothingRailHero from "@/components/ui/product-rail-gallery";
 import { Glass } from "@/components/ui/liquid-glass";
 import { useCart } from "@/components/site/cart";
-import { RAIL_PIECES, formatPrice } from "@/lib/catalog";
+import { RAIL_PIECES, SHIPPING_NOTE, formatPrice } from "@/lib/catalog";
+import { SizeGuideLink } from "@/components/site/size-guide";
 import { cn } from "@/lib/utils";
 
 const LABELS = { front: "Fronte", back: "Retro", close: "Chiudi", show: "Mostra" };
@@ -18,33 +19,39 @@ function BuyBar({ index }: { index: number }) {
   const v = piece.variant;
   return createPortal(
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex justify-center px-3 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <Glass refract interactive className="pointer-events-auto flex w-full max-w-[640px] flex-wrap items-center gap-3 rounded-[26px] p-2.5 pl-5 sm:flex-nowrap" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.6)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.4)" }}>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-semibold">{v.color}</p>
-          <p className="text-xs text-muted-foreground tabular-nums">{formatPrice(v.price)}</p>
+      <Glass refract interactive className="pointer-events-auto w-full max-w-[680px] rounded-[26px] p-2.5" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.66)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.46)" }}>
+        <div className="flex items-start justify-between gap-3 px-3 pb-2 pt-1.5">
+          <div className="min-w-0">
+            <p className="truncate text-[12px] font-semibold uppercase tracking-[0.06em]">{v.color}</p>
+            <p className="text-[13px] font-semibold tabular-nums">{formatPrice(v.price)}</p>
+            <p className="text-[10px] text-muted-foreground">{SHIPPING_NOTE}</p>
+          </div>
+          <SizeGuideLink />
         </div>
-        <div role="radiogroup" aria-label="Taglia" className="flex gap-1">
-          {piece.family.sizes.map((s) => (
-            <button
-              key={s}
-              type="button"
-              role="radio"
-              aria-checked={size === s}
-              onClick={() => setSize(s)}
-              className={cn("h-10 min-w-10 rounded-full px-2 text-xs transition-colors", size === s ? "bg-ink text-white" : "bg-foreground/5 hover:bg-foreground/10")}
-            >
-              {s}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+          <div role="radiogroup" aria-label="Taglia" className="flex flex-1 gap-1">
+            {piece.family.sizes.map((s) => (
+              <button
+                key={s}
+                type="button"
+                role="radio"
+                aria-checked={size === s}
+                onClick={() => setSize(s)}
+                className={cn("h-11 min-w-0 flex-1 rounded-full px-1 text-xs transition-colors", size === s ? "bg-ink text-white" : "bg-foreground/5 hover:bg-foreground/10")}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            disabled={!size || v.soldOut}
+            onClick={() => size && add({ handle: v.handle, name: piece.family.name, color: v.color, size, price: v.price, image: v.front })}
+            className="lg-press h-12 w-full rounded-full bg-ink px-6 text-[12px] font-semibold uppercase tracking-[0.16em] text-white disabled:opacity-35 sm:w-auto"
+          >
+            {v.soldOut ? "Sold Out" : "Aggiungi al carrello"}
+          </button>
         </div>
-        <button
-          type="button"
-          disabled={!size || v.soldOut}
-          onClick={() => size && add({ handle: v.handle, name: piece.family.name, color: v.color, size, price: v.price, image: v.front })}
-          className="lg-press h-12 w-full rounded-full bg-ink px-6 text-[12px] font-semibold uppercase tracking-[0.16em] text-white disabled:opacity-35 sm:w-auto"
-        >
-          {v.soldOut ? "Sold out" : size ? "Aggiungi" : "Scegli taglia"}
-        </button>
       </Glass>
     </div>,
     document.body,

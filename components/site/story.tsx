@@ -46,14 +46,14 @@ export function Manifesto() {
       <Logo className="pointer-events-none absolute -right-[8vw] top-1/2 -z-10 w-[min(1100px,95vw)] -translate-y-1/2 text-white/35" />
       <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
         <div className="reveal">
-          <p className="label mb-6 text-ink/60">About · Il numero 22</p>
-          <p className="display text-[clamp(2.6rem,6.4vw,6.2rem)]">
-            Il 22 è un sognatore che trasforma obiettivi e sogni in realtà.
+          <p className="label mb-6 text-ink/60">About</p>
+          <p className="display text-[clamp(2.4rem,5.6vw,5.6rem)]">
+            The number 22 represents a dreamer who can turn their goals and dreams into reality.
           </p>
         </div>
         <Glass refract interactive className="reveal rounded-[28px] p-7 sm:p-8" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.4)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.18)" }}>
           <p className="text-[13px] leading-relaxed text-ink/85">
-            Indossato dalla nuova generazione di appassionati di streetwear, 22ND celebra la cultura urbana con capi freschi, versatili e sempre sul pezzo. Nasce dall&apos;idea che la moda debba essere accessibile: ogni fit è pensato per il tuo ritmo quotidiano, con colori e design che parlano la tua lingua.
+            Worn by the young generation of streetwear enthusiasts, 22nd celebrates urban culture with designs that are fresh, versatile, and always on point. Born from the idea that fashion should be accessible, our streetwear breaks down the barriers between everyday style and the vision of a fashionable future. Every fit is designed to match your daily flow, with colors and designs that speak your language.
           </p>
           <p className="display-wide mt-6 text-lg leading-tight">22nd is for those who live for the future but own the present.</p>
         </Glass>
@@ -80,14 +80,15 @@ export function Footer() {
           <div>
             <p className="label text-white/50">Follow the movement</p>
             <p className="display mt-4 text-[clamp(2.6rem,6vw,5.5rem)]">
-              Be the first
+              22ND on
               <br />
-              who knows<span className="text-sky">.</span>
+              Instagram<span className="text-sky">.</span>
             </p>
+            <p className="mt-4 text-[13px] text-white/70">Everyday uniform. Everyday culture.</p>
           </div>
           <div className="lg:pt-10">
             <p className="text-[13px] leading-relaxed text-white/70">
-              Iscriviti alla newsletter e scopri per primo le nostre offerte speciali e i nuovi drop.
+              Sign up for our e-mail and be the first who know our special offers!
             </p>
             <form
               className="mt-6"
@@ -98,7 +99,7 @@ export function Footer() {
                 <input id="nl-email" type="email" required placeholder="la-tua@email.com" className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none" />
                 <button type="submit" className="lg-press rounded-full bg-sky px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink">Join us</button>
               </Glass>
-              <p role="status" className="mt-3 h-4 text-xs text-sky">{sent ? "Ci sei. Il prossimo drop lo vedi prima tu." : ""}</p>
+              <p role="status" className="mt-3 h-4 text-xs text-sky">{sent ? "Anteprima: l'iscrizione verrà collegata al servizio email del negozio." : ""}</p>
             </form>
             <div className="mt-6 flex gap-2">
               <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-[11px] uppercase tracking-[0.16em] text-white/80 hover:border-white/50 hover:text-white">

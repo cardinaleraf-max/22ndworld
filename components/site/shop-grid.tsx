@@ -7,6 +7,7 @@ import { Glass } from "@/components/ui/liquid-glass";
 import { useCart } from "@/components/site/cart";
 import { CATEGORIES, FAMILIES, formatPrice, type CategoryId, type Family } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
+import { SizeGuideLink } from "@/components/site/size-guide";
 
 function ProductCard({ family, priority }: { family: Family; priority?: boolean }) {
   const { add } = useCart();
@@ -45,8 +46,8 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
         />
 
         <div className="absolute left-3 top-3 flex gap-1.5">
-          <span className="label rounded-full bg-white/70 px-2.5 py-1 text-[10px] text-foreground backdrop-blur">{family.variants.length} {family.variants.length === 1 ? "colore" : "colori"}</span>
-          {v.soldOut && <span className="label rounded-full bg-ink px-2.5 py-1 text-[10px] text-white">Sold out</span>}
+          <span className="label rounded-full bg-sky px-2.5 py-1 text-[10px] text-ink">Saldi</span>
+          {v.soldOut && <span className="label rounded-full bg-ink px-2.5 py-1 text-[10px] text-white">Sold Out</span>}
         </div>
 
         {/* quick add in vetro */}
@@ -54,21 +55,26 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
           <Glass
             refract
             className={cn(
-              "flex items-center overflow-hidden rounded-full transition-[width] duration-500 ease-out-quint",
-              picking ? "w-full" : "w-12",
+              "flex items-center overflow-hidden transition-[width,border-radius] duration-500 ease-out-quint",
+              picking ? "w-full rounded-[20px]" : "w-12 rounded-full",
             )}
             style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.55)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.3)" }}
           >
             {picking ? (
-              <div className="flex h-12 w-full items-center justify-between gap-1 px-1.5" role="group" aria-label="Scegli la taglia">
-                {family.sizes.map((s) => (
-                  <button key={s} type="button" onClick={() => addSize(s)} className="h-9 min-w-9 flex-1 rounded-full text-[11px] hover:bg-ink hover:text-white">
-                    {s}
+              <div className="w-full p-1.5" role="group" aria-label="Scegli la taglia">
+                <div className="flex items-center justify-between pl-2.5">
+                  <span className="label text-[10px] text-foreground/70">Taglia</span>
+                  <button type="button" onClick={() => setPicking(false)} className="grid size-8 place-items-center rounded-full text-muted-foreground hover:text-foreground" aria-label="Annulla">
+                    <Plus className="size-4 rotate-45" />
                   </button>
-                ))}
-                <button type="button" onClick={() => setPicking(false)} className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:text-foreground" aria-label="Annulla">
-                  <Plus className="size-4 rotate-45" />
-                </button>
+                </div>
+                <div className="grid grid-cols-3 gap-1 lg:grid-cols-6">
+                  {family.sizes.map((s) => (
+                    <button key={s} type="button" onClick={() => addSize(s)} className="h-9 rounded-full bg-white/45 text-[11px] hover:bg-ink hover:text-white">
+                      {s}
+                    </button>
+                  ))}
+                </div>
               </div>
             ) : (
               <button
@@ -88,7 +94,7 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
       <div className="mt-4 flex items-start justify-between gap-3 px-1">
         <div className="min-w-0">
           <h3 className="text-[13px] font-semibold leading-snug text-foreground">{family.name}</h3>
-          <p className="mt-0.5 text-xs text-muted-foreground">{v.color}</p>
+          <p className="mt-0.5 text-[11px] uppercase tracking-[0.04em] text-muted-foreground">{v.color}</p>
         </div>
         <p className="text-[13px] font-semibold tabular-nums text-foreground">{formatPrice(v.price)}</p>
       </div>
@@ -112,9 +118,12 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
           />
         ))}
       </div>
-      <a href={v.url} target="_blank" rel="noreferrer" className="mt-3 inline-flex w-fit items-center gap-1 px-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
-        Scheda prodotto <ArrowUpRight className="size-3" />
-      </a>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 px-1">
+        <a href={v.url} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1 whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
+          Scheda prodotto <ArrowUpRight className="size-3" />
+        </a>
+        <SizeGuideLink className="whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" />
+      </div>
     </article>
   );
 }
@@ -128,7 +137,7 @@ export function ShopGrid() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="reveal">
-            <p className="label mb-4 text-muted-foreground">The Everyday Edit</p>
+            <p className="label mb-4 text-muted-foreground">The Everyday Edit · 22ND — Everyday uniform</p>
             <h2 className="display text-[clamp(3rem,9vw,8.5rem)]">
               Everyday
               <br />

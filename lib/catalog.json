@@ -1,7 +1,7 @@
 [
  {
   "family": "tee",
-  "color": "Off White",
+  "color": "OFF WHITE",
   "handle": "jersey-t-shirt-unisex-off-white-f4ttmath004-002",
   "price": 39,
   "soldOut": false,
@@ -12,7 +12,7 @@
  },
  {
   "family": "tee",
-  "color": "Nero",
+  "color": "NERO/BLACK",
   "handle": "jersey-t-shirt-unisex-nero-black-f4ttmath004-110",
   "price": 39,
   "soldOut": false,
@@ -23,7 +23,7 @@
  },
  {
   "family": "crew",
-  "color": "Crema",
+  "color": "CREMA/CREAM",
   "handle": "sweatshirt-unisex-crema-cream-f4ttmasw003-013",
   "price": 79,
   "soldOut": false,
@@ -34,7 +34,7 @@
  },
  {
   "family": "crew",
-  "color": "Nero",
+  "color": "NERO/BLACK",
   "handle": "sweatshirt-unisex-nero-black-f4ttmasw003-110",
   "price": 79,
   "soldOut": false,
@@ -45,7 +45,7 @@
  },
  {
   "family": "crew",
-  "color": "Cielo",
+  "color": "CIELO/SKY",
   "handle": "sweatshirt-unisex-cielo-sky-f4ttmasw003-186",
   "price": 79,
   "soldOut": false,
@@ -56,7 +56,7 @@
  },
  {
   "family": "crew",
-  "color": "Rosa",
+  "color": "ROSA/PINK",
   "handle": "sweatshirt-unisex-rosa-pink-f4ttmasw003-042",
   "price": 79,
   "soldOut": false,
@@ -67,7 +67,7 @@
  },
  {
   "family": "crew",
-  "color": "Grigio",
+  "color": "GRIGIO/GREY",
   "handle": "sweatshirt-unisex-grigio-grey-f4ttmasw003-100",
   "price": 79,
   "soldOut": false,
@@ -78,7 +78,7 @@
  },
  {
   "family": "crew",
-  "color": "Bordeaux",
+  "color": "BORDEAUX",
   "handle": "sweatshirt-unisex-bordeaux-f4ttmasw003-177",
   "price": 79,
   "soldOut": false,
@@ -89,7 +89,7 @@
  },
  {
   "family": "crew",
-  "color": "Blu",
+  "color": "BLU/BLUE",
   "handle": "sweatshirt-unisex-blu-blue-f4ttmasw003-060",
   "price": 79,
   "soldOut": false,
@@ -100,7 +100,7 @@
  },
  {
   "family": "crew",
-  "color": "Verde Menta",
+  "color": "VERDE/GREEN",
   "handle": "sweatshirt-unisex-verde-green-f4ttmasw003-080",
   "price": 79,
   "soldOut": false,
@@ -111,7 +111,7 @@
  },
  {
   "family": "crew",
-  "color": "Tiffany",
+  "color": "TIFFANY",
   "handle": "sweatshirt-unisex-tiffany-f4ttmasw003-114",
   "price": 79,
   "soldOut": false,
@@ -122,7 +122,7 @@
  },
  {
   "family": "crew",
-  "color": "Tabacco",
+  "color": "TABACCO/TOBACCO",
   "handle": "sweatshirt-unisex-tabacco-tobacco-f4ttmasw003-097",
   "price": 79,
   "soldOut": false,
@@ -133,7 +133,7 @@
  },
  {
   "family": "crew",
-  "color": "Grigio Melange",
+  "color": "GRIGIO MELANGE/MELANGE GRAY",
   "handle": "sweatshirt-unisex-grigio-melange-melange-gray-f4ttmasw003-101",
   "price": 79,
   "soldOut": false,
@@ -144,7 +144,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Crema",
+  "color": "CREMA/CREAM",
   "handle": "hoodie-unisex-crema-cream-f4ttmahs002-013",
   "price": 85,
   "soldOut": false,
@@ -155,7 +155,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Nero",
+  "color": "NERO/BLACK",
   "handle": "hoodie-unisex-nero-black-f4ttmahs002-110",
   "price": 85,
   "soldOut": true,
@@ -166,7 +166,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Cielo",
+  "color": "CIELO/SKY",
   "handle": "hoodie-unisex-cielo-sky-f4ttmahs002-186",
   "price": 85,
   "soldOut": false,
@@ -177,7 +177,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Rosa",
+  "color": "ROSA/PINK",
   "handle": "hoodie-unisex-rosa-pink-f4ttmahs002-042",
   "price": 85,
   "soldOut": false,
@@ -188,7 +188,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Grigio",
+  "color": "GRIGIO/GREY",
   "handle": "hoodie-unisex-grigio-grey-f4ttmahs002-100",
   "price": 85,
   "soldOut": false,
@@ -199,7 +199,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Bordeaux",
+  "color": "BORDEAUX",
   "handle": "hoodie-unisex-bordeaux-f4ttmahs002-177",
   "price": 85,
   "soldOut": false,
@@ -210,7 +210,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Blu",
+  "color": "BLU/BLUE",
   "handle": "hoodie-unisex-blu-blue-f4ttmahs002-060",
   "price": 85,
   "soldOut": false,
@@ -221,7 +221,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Verde Menta",
+  "color": "VERDE/GREEN",
   "handle": "hoodie-unisex-verde-green-f4ttmahs002-080",
   "price": 85,
   "soldOut": false,
@@ -232,7 +232,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Tiffany",
+  "color": "TIFFANY",
   "handle": "hoodie-unisex-tiffany-f4ttmahs002-114",
   "price": 85,
   "soldOut": false,
@@ -243,7 +243,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Tabacco",
+  "color": "TABACCO/TOBACCO",
   "handle": "hoodie-unisex-tabacco-tobacco-f4ttmahs002-097",
   "price": 85,
   "soldOut": false,
@@ -254,7 +254,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Grigio Melange",
+  "color": "GRIGIO MELANGE/MELANGE GRAY",
   "handle": "hoodie-unisex-grigio-melange-melange-gray-f4ttmahs002-101",
   "price": 85,
   "soldOut": false,
@@ -265,7 +265,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Sangria",
+  "color": "SANGRIA",
   "handle": "hoodie-man-sangria-f4ttmahs002-402",
   "price": 85,
   "soldOut": false,
@@ -276,7 +276,7 @@
  },
  {
   "family": "hoodie",
-  "color": "Cioccolato",
+  "color": "CIOCCOLATO/CHOCOLATE",
   "handle": "hoodie-man-cioccolato-chocolate-f4ttmahs002-920",
   "price": 85,
   "soldOut": false,
@@ -287,7 +287,7 @@
  },
  {
   "family": "zip",
-  "color": "Crema",
+  "color": "CREMA/CREAM",
   "handle": "hoodie-zip-unisex-crema-cream-f4ttmazh001-013",
   "price": 89,
   "soldOut": false,
@@ -298,7 +298,7 @@
  },
  {
   "family": "zip",
-  "color": "Nero",
+  "color": "NERO/BLACK",
   "handle": "hoodie-zip-unisex-nero-black-f4ttmazh001-110",
   "price": 89,
   "soldOut": false,
@@ -309,7 +309,7 @@
  },
  {
   "family": "zip",
-  "color": "Cielo",
+  "color": "CIELO/SKY",
   "handle": "hoodie-zip-unisex-cielo-sky-f4ttmazh001-186",
   "price": 89,
   "soldOut": false,
@@ -320,7 +320,7 @@
  },
  {
   "family": "zip",
-  "color": "Rosa",
+  "color": "ROSA/PINK",
   "handle": "hoodie-zip-unisex-rosa-pink-f4ttmazh001-042",
   "price": 89,
   "soldOut": false,
@@ -331,7 +331,7 @@
  },
  {
   "family": "zip",
-  "color": "Grigio",
+  "color": "GRIGIO/GREY",
   "handle": "hoodie-zip-unisex-grigio-grey-f4ttmazh001-100",
   "price": 89,
   "soldOut": false,
@@ -342,7 +342,7 @@
  },
  {
   "family": "zip",
-  "color": "Bordeaux",
+  "color": "BORDEAUX",
   "handle": "hoodie-zip-unisex-bordeaux-f4ttmazh001-177",
   "price": 89,
   "soldOut": false,
@@ -353,7 +353,7 @@
  },
  {
   "family": "zip",
-  "color": "Blu",
+  "color": "BLU/BLUE",
   "handle": "hoodie-zip-unisex-blu-blue-f4ttmazh001-060",
   "price": 89,
   "soldOut": false,
@@ -364,7 +364,7 @@
  },
  {
   "family": "zip",
-  "color": "Verde Menta",
+  "color": "VERDE/GREEN",
   "handle": "hoodie-zip-unisex-verde-green-f4ttmazh001-080",
   "price": 89,
   "soldOut": false,
@@ -375,7 +375,7 @@
  },
  {
   "family": "zip",
-  "color": "Tiffany",
+  "color": "TIFFANY",
   "handle": "hoodie-zip-unisex-tiffany-f4ttmazh001-114",
   "price": 89,
   "soldOut": false,
@@ -386,7 +386,7 @@
  },
  {
   "family": "zip",
-  "color": "Tabacco",
+  "color": "TABACCO/TOBACCO",
   "handle": "hoodie-zip-unisex-tabacco-tobacco-f4ttmazh001-097",
   "price": 89,
   "soldOut": false,
@@ -397,7 +397,7 @@
  },
  {
   "family": "zip",
-  "color": "Grigio Melange",
+  "color": "GRIGIO MELANGE/MELANGE GRAY",
   "handle": "hoodie-zip-unisex-grigio-melange-melange-gray-f4ttmazh001-101",
   "price": 89,
   "soldOut": false,
@@ -408,7 +408,7 @@
  },
  {
   "family": "cuffed",
-  "color": "Crema",
+  "color": "CREMA/CREAM",
   "handle": "sweatpants-unisex-crema-cream-f4ttmafp006-013",
   "price": 75,
   "soldOut": false,
@@ -419,7 +419,7 @@
  },
  {
   "family": "cuffed",
-  "color": "Nero",
+  "color": "NERO/BLACK",
   "handle": "sweatpants-unisex-nero-black-f4ttmafp006-110",
   "price": 75,
   "soldOut": false,
@@ -430,7 +430,7 @@
  },
  {
   "family": "cuffed",
-  "color": "Cielo",
+  "color": "CIELO/SKY",
   "handle": "sweatpants-unisex-cielo-sky-f4ttmafp006-186",
   "price": 75,
   "soldOut": false,
@@ -441,7 +441,7 @@
  },
  {
   "family": "cuffed",
-  "color": "Rosa",
+  "color": "ROSA/PINK",
   "handle": "sweatpants-unisex-rosa-pink-f4ttmafp006-042",
   "price": 75,
   "soldOut": false,
@@ -452,7 +452,7 @@
  },
  {
   "family": "cuffed",
-  "color": "Grigio",
+  "color": "GRIGIO/GREY",
   "handle": "sweatpants-unisex-grigio-grey-f4ttmafp006-100",
   "price": 75,
   "soldOut": false,
@@ -463,7 +463,7 @@
  },
  {
   "family": "cuffed",
-  "color": "Bordeaux",
+  "color": "BORDEAUX",
   "handle": "sweatpants-unisex-bordeaux-f4ttmafp006-177",
   "price": 75,
   "soldOut": false,
@@ -474,7 +474,7 @@
  },
  {
   "family": "cuffed",
-  "color": "Blu",
+  "color": "BLU/BLUE",
   "handle": "sweatpants-unisex-blu-blue-f4ttmafp006-060",
   "price": 75,
   "soldOut": false,
@@ -485,7 +485,7 @@
  },
  {
   "family": "cuffed",
-  "color": "Verde Menta",
+  "color": "VERDE/GREEN",
   "handle": "sweatpants-unisex-verde-green-f4ttmafp006-080",
   "price": 75,
   "soldOut": false,
@@ -496,7 +496,7 @@
  },
  {
   "family": "cuffed",
-  "color": "Tiffany",
+  "color": "TIFFANY",
   "handle": "sweatpants-unisex-tiffany-f4ttmafp006-114",
   "price": 75,
   "soldOut": false,
@@ -507,7 +507,7 @@
  },
  {
   "family": "cuffed",
-  "color": "Tabacco",
+  "color": "TABACCO/TOBACCO",
   "handle": "sweatpants-unisex-tabacco-tobacco-f4ttmafp006-097",
   "price": 75,
   "soldOut": false,
@@ -518,7 +518,7 @@
  },
  {
   "family": "cuffed",
-  "color": "Grigio Melange",
+  "color": "GRIGIO MELANGE/MELANGE GRAY",
   "handle": "sweatpants-unisex-grigio-melange-melange-gray-f4ttmafp006-101",
   "price": 75,
   "soldOut": false,
@@ -529,7 +529,7 @@
  },
  {
   "family": "wide",
-  "color": "Crema",
+  "color": "CREMA/CREAM",
   "handle": "sweatpants-unisex-crema-cream-f4ttmafp005-013",
   "price": 75,
   "soldOut": false,
@@ -540,7 +540,7 @@
  },
  {
   "family": "wide",
-  "color": "Nero",
+  "color": "NERO/BLACK",
   "handle": "sweatpants-unisex-nero-black-f4ttmafp005-110",
   "price": 75,
   "soldOut": false,
@@ -551,7 +551,7 @@
  },
  {
   "family": "wide",
-  "color": "Cielo",
+  "color": "CIELO/SKY",
   "handle": "sweatpants-unisex-cielo-sky-f4ttmafp005-186",
   "price": 75,
   "soldOut": false,
@@ -562,7 +562,7 @@
  },
  {
   "family": "wide",
-  "color": "Rosa",
+  "color": "ROSA/PINK",
   "handle": "sweatpants-unisex-rosa-pink-f4ttmafp005-042",
   "price": 75,
   "soldOut": false,
@@ -573,7 +573,7 @@
  },
  {
   "family": "wide",
-  "color": "Grigio",
+  "color": "GRIGIO/GREY",
   "handle": "sweatpants-unisex-grigio-grey-f4ttmafp005-100",
   "price": 75,
   "soldOut": false,
@@ -584,7 +584,7 @@
  },
  {
   "family": "wide",
-  "color": "Bordeaux",
+  "color": "BORDEAUX",
   "handle": "sweatpants-unisex-bordeaux-f4ttmafp005-177",
   "price": 75,
   "soldOut": false,
@@ -595,7 +595,7 @@
  },
  {
   "family": "wide",
-  "color": "Blu",
+  "color": "BLU/BLUE",
   "handle": "sweatpants-unisex-blu-blue-f4ttmafp005-060",
   "price": 75,
   "soldOut": false,
@@ -606,7 +606,7 @@
  },
  {
   "family": "wide",
-  "color": "Verde Menta",
+  "color": "VERDE/GREEN",
   "handle": "sweatpants-unisex-verde-green-f4ttmafp005-080",
   "price": 75,
   "soldOut": false,
@@ -617,7 +617,7 @@
  },
  {
   "family": "wide",
-  "color": "Tiffany",
+  "color": "TIFFANY",
   "handle": "sweatpants-unisex-tiffany-f4ttmafp005-114",
   "price": 75,
   "soldOut": false,
@@ -628,7 +628,7 @@
  },
  {
   "family": "wide",
-  "color": "Tabacco",
+  "color": "TABACCO/TOBACCO",
   "handle": "sweatpants-unisex-tabacco-tobacco-f4ttmafp005-097",
   "price": 75,
   "soldOut": false,
@@ -639,7 +639,7 @@
  },
  {
   "family": "wide",
-  "color": "Grigio Melange",
+  "color": "GRIGIO MELANGE/MELANGE GRAY",
   "handle": "sweatpants-unisex-grigio-melange-melange-gray-f4ttmafp005-101",
   "price": 75,
   "soldOut": false,
@@ -650,7 +650,7 @@
  },
  {
   "family": "wide",
-  "color": "Sangria",
+  "color": "SANGRIA",
   "handle": "sweatpants-man-sangria-f4ttmafp005-402",
   "price": 75,
   "soldOut": false,
@@ -661,7 +661,7 @@
  },
  {
   "family": "wide",
-  "color": "Cioccolato",
+  "color": "CIOCCOLATO/CHOCOLATE",
   "handle": "sweatpants-man-cioccolato-chocolate-f4ttmafp005-920",
   "price": 75,
   "soldOut": false,
@@ -672,7 +672,7 @@
  },
  {
   "family": "beanie",
-  "color": "Cielo / Off White",
+  "color": "SKY-OFF WHITE",
   "handle": "wool-hat-man-sky-off-white-f4ttmaht010-186-03",
   "price": 39,
   "soldOut": true,
@@ -683,7 +683,7 @@
  },
  {
   "family": "beanie",
-  "color": "Crema / Celeste",
+  "color": "CREMA-CELESTE",
   "handle": "wool-hat-man-crema-celeste-f4ttmaht010-013-21",
   "price": 39,
   "soldOut": true,
@@ -694,7 +694,7 @@
  },
  {
   "family": "beanie",
-  "color": "Grigio / Celeste",
+  "color": "GRIGIO-CELESTE",
   "handle": "wool-hat-man-grigio-celeste-f4ttmaht010-100-13",
   "price": 39,
   "soldOut": false,
@@ -705,7 +705,7 @@
  },
  {
   "family": "beanie",
-  "color": "Verde / Bianco",
+  "color": "VERDE-BIANCO",
   "handle": "wool-hat-man-verde-bianco-f4ttmaht010-080-01",
   "price": 39,
   "soldOut": false,
@@ -716,7 +716,7 @@
  },
  {
   "family": "beanie",
-  "color": "Rosa / Bianco",
+  "color": "ROSA-BIANCO",
   "handle": "wool-hat-man-rosa-bianco-f4ttmaht010-042-01",
   "price": 39,
   "soldOut": false,
@@ -727,7 +727,7 @@
  },
  {
   "family": "beanie",
-  "color": "Bordeaux / Celeste",
+  "color": "BORDEAUX-CELESTE",
   "handle": "wool-hat-man-bordeaux-celeste-f4ttmaht010-177-10",
   "price": 39,
   "soldOut": true,
@@ -738,7 +738,7 @@
  },
  {
   "family": "beanie",
-  "color": "Blu / Celeste",
+  "color": "BLU-CELESTE",
   "handle": "wool-hat-man-blu-celeste-f4ttmaht010-060-73",
   "price": 39,
   "soldOut": true,
@@ -749,7 +749,7 @@
  },
  {
   "family": "beanie",
-  "color": "Tiffany / Off White",
+  "color": "TIFFANY-OFF WHITE",
   "handle": "wool-hat-man-tiffany-off-white-f4ttmaht010-114-03",
   "price": 39,
   "soldOut": false,
@@ -760,7 +760,7 @@
  },
  {
   "family": "beanie",
-  "color": "Tabacco / Off White",
+  "color": "TABACCO-OFF WHITE",
   "handle": "wool-hat-man-tabacco-off-white-f4ttmaht010-097-01",
   "price": 39,
   "soldOut": false,
@@ -771,7 +771,7 @@
  },
  {
   "family": "beanie",
-  "color": "Nero / Bianco",
+  "color": "NERO-BIANCO/BLACK-WHITE",
   "handle": "wool-hat-man-nero-bianco-black-white-f4ttmaht010-110-91",
   "price": 39,
   "soldOut": true,
@@ -782,7 +782,7 @@
  },
  {
   "family": "shirt",
-  "color": "Unica",
+  "color": "VAR. UNICA/ONLY VARIANT",
   "handle": "shirt-unisex-var-unica-only-variant-f5ttuasi022-200",
   "price": 79,
   "soldOut": false,
@@ -793,7 +793,7 @@
  },
  {
   "family": "socks",
-  "color": "Off White",
+  "color": "OFF WHITE",
   "handle": "bipack-socks-man-off-white-f4ttuaso033-002",
   "price": 19.9,
   "soldOut": false,
@@ -804,7 +804,7 @@
  },
  {
   "family": "socks",
-  "color": "Nero",
+  "color": "NERO/BLACK",
   "handle": "bipack-socks-man-nero-black-f4ttuaso033-110",
   "price": 19.9,
   "soldOut": false,
@@ -815,7 +815,7 @@
  },
  {
   "family": "bandana",
-  "color": "Cielo",
+  "color": "CIELO/SKY",
   "handle": "bandana-unisex-cielo-sky-f5ttuafz064-186",
   "price": 25,
   "soldOut": false,
@@ -826,7 +826,7 @@
  },
  {
   "family": "bandana",
-  "color": "Bianco",
+  "color": "BIANCO/WHITE",
   "handle": "bandana-unisex-bianco-white-f5ttuafz064-001",
   "price": 25,
   "soldOut": false,
@@ -837,7 +837,7 @@
  },
  {
   "family": "boxer",
-  "color": "Verde Menta",
+  "color": "VERDE MENTA/MINT GREEN",
   "handle": "boxer-popeline-man-verde-menta-mint-green-f5ttuabe061-087",
   "price": 39,
   "soldOut": false,
@@ -848,7 +848,7 @@
  },
  {
   "family": "boxer",
-  "color": "Bordeaux",
+  "color": "BORDEAUX",
   "handle": "boxer-popeline-man-bordeaux-f5ttuabe061-177",
   "price": 39,
   "soldOut": false,
