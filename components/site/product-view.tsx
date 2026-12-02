@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { Glass } from "@/components/ui/liquid-glass";
 import { useCart } from "@/components/site/cart";
 import { SizeGuideLink } from "@/components/site/size-guide";
@@ -153,24 +153,65 @@ export function ProductView({ familyId, handle }: { familyId: FamilyId; handle: 
         </section>
       </div>
 
-      {family.variants.length > 1 && (
-        <section aria-label="Altri colori" className="mt-24">
-          <p className="label text-muted-foreground">{title}</p>
-          <h2 className="display mt-3 text-[clamp(2.4rem,6vw,5rem)]">Altri colori<span className="text-sky">.</span></h2>
-          <div className="no-scrollbar -mx-4 mt-8 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:px-8">
-            {family.variants.filter((v) => v.handle !== handle).map((v) => (
-              <Link key={v.handle} href={v.url} className="group w-[44vw] max-w-[240px] shrink-0 snap-start">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-[radial-gradient(90%_70%_at_50%_38%,#ffffff_0%,#f0efee_60%,#e6e5e3_100%)]">
-                  <Image src={v.front} alt="" fill sizes="240px" className="object-contain p-[7%] transition-transform duration-700 ease-out-quint group-hover:-translate-y-1.5" />
-                  {v.soldOut && <span className="label absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-[10px] text-white">Sold Out</span>}
-                </div>
-                <p className="mt-3 text-[11px] uppercase tracking-[0.04em] text-muted-foreground">{v.page?.colorLabel ?? v.color}</p>
-                <p className="text-[13px] font-semibold tabular-nums">{formatPrice(v.price)}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      {family.variants.length > 1 && <OtherColors familyId={family.id} handle={handle} title={title} />}
     </main>
+  );
+}
+
+/** Altri colori: griglia su desktop (tutti visibili), carosello con frecce su mobile. */
+function OtherColors({ familyId, handle, title }: { familyId: FamilyId; handle: string; title: string }) {
+  const family = FAMILIES.find((f) => f.id === familyId)!;
+  const others = family.variants.filter((v) => v.handle !== handle);
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = React.useState({ start: true, end: others.length <= 2 });
+  const update = () => {
+    const el = ref.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+  };
+  const go = (dir: 1 | -1) => ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.8, behavior: "smooth" });
+
+  return (
+    <section aria-label="Altri colori" className="mt-24">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <p className="label text-muted-foreground">{title} · {others.length} {others.length === 1 ? "colore" : "colori"}</p>
+          <h2 className="display mt-3 text-[clamp(2.4rem,6vw,5rem)]">Altri colori<span className="text-sky">.</span></h2>
+        </div>
+        <div className="flex gap-2 md:hidden">
+          {([-1, 1] as const).map((dir) => (
+            <Glass
+              key={dir}
+              as="button"
+              type="button"
+              refract
+              onClick={() => go(dir)}
+              disabled={dir === -1 ? edge.start : edge.end}
+              aria-label={dir === -1 ? "Colori precedenti" : "Colori successivi"}
+              className="lg-press grid size-11 place-items-center rounded-full disabled:opacity-35"
+              style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.8)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.6)" }}
+            >
+              {dir === -1 ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
+            </Glass>
+          ))}
+        </div>
+      </div>
+      <div
+        ref={ref}
+        onScroll={update}
+        className="no-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 md:mx-0 md:grid md:snap-none md:grid-cols-4 md:gap-x-4 md:gap-y-10 md:overflow-visible md:px-0 lg:grid-cols-5 xl:grid-cols-6"
+      >
+        {others.map((v) => (
+          <Link key={v.handle} href={v.url} className="group w-[42vw] max-w-[240px] shrink-0 snap-start md:w-auto md:max-w-none">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-[radial-gradient(90%_70%_at_50%_38%,#ffffff_0%,#f0efee_60%,#e6e5e3_100%)]">
+              <Image src={v.front} alt="" fill sizes="(min-width:1280px) 16vw, (min-width:768px) 25vw, 42vw" className="object-contain p-[7%] transition-transform duration-700 ease-out-quint group-hover:-translate-y-1.5" />
+              {v.soldOut && <span className="label absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-[10px] text-white">Sold Out</span>}
+            </div>
+            <p className="mt-3 text-[11px] uppercase tracking-[0.04em] text-muted-foreground">{v.page?.colorLabel ?? v.color}</p>
+            <p className="text-[13px] font-semibold tabular-nums">{formatPrice(v.price)}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }
