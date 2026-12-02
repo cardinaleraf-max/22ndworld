@@ -1,4 +1,5 @@
 import raw from "./catalog.json";
+import pagesRaw from "./product-pages.json";
 import type { GarmentKind, RailGarment } from "@/components/ui/product-rail-gallery";
 
 export const STORE_URL = "https://www.22ndworld.com";
@@ -8,6 +9,28 @@ type RawVariant = (typeof raw)[number];
 export type FamilyId = "tee" | "crew" | "hoodie" | "zip" | "cuffed" | "wide" | "beanie" | "shirt" | "socks" | "bandana" | "boxer";
 export type CategoryId = "all" | "top" | "felpe" | "hoodie" | "pantaloni" | "accessori";
 
+export interface SizeOption {
+  label: string;
+  /** null = il sito non indica la disponibilità per taglia */
+  available: boolean | null;
+}
+
+/** Dati letti dalla scheda prodotto del sito (lib/product-pages.json). */
+export interface ProductPageData {
+  title: string | null;
+  price: string | null;
+  colorLabel: string | null;
+  sku: string | null;
+  sizes: SizeOption[];
+  composition: string | null;
+  madeIn: string | null;
+  description: string | null;
+  /** foto della galleria, scaricate in public/gallery */
+  images: string[];
+}
+
+const PAGES = pagesRaw as Record<string, ProductPageData>;
+
 export interface Variant {
   handle: string;
   color: string;
@@ -16,7 +39,9 @@ export interface Variant {
   soldOut: boolean;
   front: string;
   back: string;
+  /** pagina prodotto interna */
   url: string;
+  page: ProductPageData | null;
 }
 
 export interface Family {
@@ -74,7 +99,8 @@ function variant(v: RawVariant): Variant {
     soldOut: v.soldOut,
     front: hasFront ? `${base}-f.webp` : `${base}-b.webp`,
     back: `${base}-b.webp`,
-    url: `${STORE_URL}/collections/all/products/${v.handle}`,
+    url: `/products/${v.handle}`,
+    page: PAGES[v.handle] ?? null,
   };
 }
 
@@ -131,3 +157,13 @@ export const RAIL_PIECES: RailPiece[] = RAIL_ORDER.map((handle) => {
     variant: v,
   };
 });
+
+export function findVariant(handle: string) {
+  for (const family of FAMILIES) {
+    const variant = family.variants.find((v) => v.handle === handle);
+    if (variant) return { family, variant };
+  }
+  return null;
+}
+
+export const ALL_HANDLES = FAMILIES.flatMap((f) => f.variants.map((v) => v.handle));

@@ -61,8 +61,8 @@
   "price": 79,
   "soldOut": false,
   "back": "sweatshirt-unisex-rosa-pink-f4ttmasw003-042-b.jpg",
-  "front": null,
-  "swatch": "#d37e9a",
+  "front": "sweatshirt-unisex-rosa-pink-f4ttmasw003-042-a.webp",
+  "swatch": "#d588a2",
   "rail": false
  },
  {
@@ -182,8 +182,8 @@
   "price": 85,
   "soldOut": false,
   "back": "hoodie-unisex-rosa-pink-f4ttmahs002-042-b.jpg",
-  "front": null,
-  "swatch": "#d27898",
+  "front": "hoodie-unisex-rosa-pink-f4ttmahs002-042-a.webp",
+  "swatch": "#d37797",
   "rail": false
  },
  {
@@ -281,8 +281,8 @@
   "price": 85,
   "soldOut": false,
   "back": "hoodie-man-cioccolato-chocolate-f4ttmahs002-920-b.png",
-  "front": null,
-  "swatch": "#534340",
+  "front": "hoodie-man-cioccolato-chocolate-f4ttmahs002-920-a.webp",
+  "swatch": "#4f3c35",
   "rail": false
  },
  {
@@ -325,8 +325,8 @@
   "price": 89,
   "soldOut": false,
   "back": "hoodie-zip-unisex-rosa-pink-f4ttmazh001-042-b.jpg",
-  "front": null,
-  "swatch": "#d57b9a",
+  "front": "hoodie-zip-unisex-rosa-pink-f4ttmazh001-042-a.webp",
+  "swatch": "#d47a98",
   "rail": false
  },
  {
@@ -446,8 +446,8 @@
   "price": 75,
   "soldOut": false,
   "back": "sweatpants-unisex-rosa-pink-f4ttmafp006-042-b.jpg",
-  "front": null,
-  "swatch": "#d67897",
+  "front": "sweatpants-unisex-rosa-pink-f4ttmafp006-042-a.webp",
+  "swatch": "#d1809c",
   "rail": false
  },
  {
@@ -545,8 +545,8 @@
   "price": 75,
   "soldOut": false,
   "back": "sweatpants-unisex-nero-black-f4ttmafp005-110-b.jpg",
-  "front": null,
-  "swatch": "#1a1a1a",
+  "front": "sweatpants-unisex-nero-black-f4ttmafp005-110-a.webp",
+  "swatch": "#191919",
   "rail": false
  },
  {
@@ -556,8 +556,8 @@
   "price": 75,
   "soldOut": false,
   "back": "sweatpants-unisex-cielo-sky-f4ttmafp005-186-b.jpg",
-  "front": null,
-  "swatch": "#49b5d2",
+  "front": "sweatpants-unisex-cielo-sky-f4ttmafp005-186-a.webp",
+  "swatch": "#4eb6d1",
   "rail": false
  },
  {
@@ -567,8 +567,8 @@
   "price": 75,
   "soldOut": false,
   "back": "sweatpants-unisex-rosa-pink-f4ttmafp005-042-b.jpg",
-  "front": null,
-  "swatch": "#d37796",
+  "front": "sweatpants-unisex-rosa-pink-f4ttmafp005-042-a.webp",
+  "swatch": "#d27a98",
   "rail": false
  },
  {
@@ -655,8 +655,8 @@
   "price": 75,
   "soldOut": false,
   "back": "sweatpants-man-sangria-f4ttmafp005-402-b.png",
-  "front": null,
-  "swatch": "#860839",
+  "front": "sweatpants-man-sangria-f4ttmafp005-402-a.webp",
+  "swatch": "#910c3d",
   "rail": false
  },
  {
@@ -666,8 +666,8 @@
   "price": 75,
   "soldOut": false,
   "back": "sweatpants-man-cioccolato-chocolate-f4ttmafp005-920-b.png",
-  "front": null,
-  "swatch": "#4e3d3a",
+  "front": "sweatpants-man-cioccolato-chocolate-f4ttmafp005-920-a.webp",
+  "swatch": "#503c38",
   "rail": false
  },
  {
@@ -688,7 +688,7 @@
   "price": 39,
   "soldOut": true,
   "back": "wool-hat-man-crema-celeste-f4ttmaht010-013-21-b.jpg",
-  "front": null,
+  "front": "wool-hat-man-crema-celeste-f4ttmaht010-013-21-a.webp",
   "swatch": "#c2c2ba",
   "rail": false
  },
@@ -699,7 +699,7 @@
   "price": 39,
   "soldOut": false,
   "back": "wool-hat-man-grigio-celeste-f4ttmaht010-100-13-b.jpg",
-  "front": null,
+  "front": "wool-hat-man-grigio-celeste-f4ttmaht010-100-13-a.webp",
   "swatch": "#9a9a9a",
   "rail": false
  },
@@ -798,7 +798,7 @@
   "price": 19.9,
   "soldOut": false,
   "back": "bipack-socks-man-off-white-f4ttuaso033-002-b.jpg",
-  "front": null,
+  "front": "bipack-socks-man-off-white-f4ttuaso033-002-a.webp",
   "swatch": "#e6ecf5",
   "rail": false
  },
@@ -809,7 +809,7 @@
   "price": 19.9,
   "soldOut": false,
   "back": "bipack-socks-man-nero-black-f4ttuaso033-110-b.jpg",
-  "front": null,
+  "front": "bipack-socks-man-nero-black-f4ttuaso033-110-a.webp",
   "swatch": "#3a3738",
   "rail": false
  },
@@ -842,8 +842,8 @@
   "price": 39,
   "soldOut": false,
   "back": "boxer-popeline-man-verde-menta-mint-green-f5ttuabe061-087-b.png",
-  "front": null,
-  "swatch": "#89babc",
+  "front": "boxer-popeline-man-verde-menta-mint-green-f5ttuabe061-087-a.webp",
+  "swatch": "#93c9c5",
   "rail": false
  },
  {
@@ -853,8 +853,8 @@
   "price": 39,
   "soldOut": false,
   "back": "boxer-popeline-man-bordeaux-f5ttuabe061-177-b.png",
-  "front": null,
-  "swatch": "#6e2c32",
+  "front": "boxer-popeline-man-bordeaux-f5ttuabe061-177-a.webp",
+  "swatch": "#6e1f2b",
   "rail": false
  }
 ]

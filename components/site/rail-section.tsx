@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import ClothingRailHero from "@/components/ui/product-rail-gallery";
 import { Glass } from "@/components/ui/liquid-glass";
 import { useCart } from "@/components/site/cart";
@@ -26,7 +27,10 @@ function BuyBar({ index }: { index: number }) {
             <p className="text-[13px] font-semibold tabular-nums">{formatPrice(v.price)}</p>
             <p className="text-[10px] text-muted-foreground">{SHIPPING_NOTE}</p>
           </div>
-          <SizeGuideLink />
+          <div className="flex flex-col items-end gap-1.5">
+            <SizeGuideLink />
+            <Link href={v.url} className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Scheda completa</Link>
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
           <div role="radiogroup" aria-label="Taglia" className="flex flex-1 gap-1">

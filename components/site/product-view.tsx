@@ -1,0 +1,176 @@
+"use client";
+
+import * as React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { Glass } from "@/components/ui/liquid-glass";
+import { useCart } from "@/components/site/cart";
+import { SizeGuideLink } from "@/components/site/size-guide";
+import { CATEGORIES, FAMILIES, SHIPPING_NOTE, formatPrice, type FamilyId } from "@/lib/catalog";
+import { cn } from "@/lib/utils";
+
+export function ProductView({ familyId, handle }: { familyId: FamilyId; handle: string }) {
+  const family = FAMILIES.find((f) => f.id === familyId)!;
+  const variant = family.variants.find((v) => v.handle === handle)!;
+  const page = variant.page;
+  const { add } = useCart();
+
+  const title = page?.title ?? family.name;
+  const colorLabel = page?.colorLabel ?? variant.color;
+  const sizes = page?.sizes?.length ? page.sizes : family.sizes.map((label) => ({ label, available: null }));
+  const images = page?.images?.length ? page.images : [variant.front, variant.back];
+  const description = page?.description ?? family.description;
+  const category = CATEGORIES.find((c) => c.id === family.category)?.label;
+
+  const [size, setSize] = React.useState<string | null>(sizes.length === 1 ? sizes[0].label : null);
+  const [slide, setSlide] = React.useState(0);
+  const sold = variant.soldOut;
+
+  const onScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    setSlide(Math.round(el.scrollLeft / el.clientWidth));
+  };
+
+  return (
+    <main className="mx-auto max-w-[1440px] px-4 pb-24 pt-28 sm:px-8 sm:pt-32">
+      <nav aria-label="Percorso" className="label mb-6 flex items-center gap-2 text-muted-foreground">
+        <Link href="/#shop" className="inline-flex items-center gap-1.5 hover:text-foreground"><ArrowLeft className="size-3.5" /> Shop all</Link>
+        <span aria-hidden>/</span>
+        <span>{category}</span>
+      </nav>
+
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-12">
+        {/* Galleria: carosello su mobile, griglia su desktop */}
+        <section aria-label="Foto prodotto">
+          <div className="relative lg:hidden">
+            <div className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-[22px]" onScroll={onScroll}>
+              {images.map((src, i) => (
+                <div key={src} className="relative aspect-[2/3] w-full shrink-0 snap-center bg-[#f6f6f6]">
+                  <Image src={src} alt={`${title} ${colorLabel} — foto ${i + 1}`} fill priority={i === 0} sizes="100vw" className="object-cover" />
+                </div>
+              ))}
+            </div>
+            <Glass refract className="label absolute bottom-3 left-3 rounded-full px-3 py-1.5 text-[10px]" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.6)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.4)" }}>
+              <span className="tabular-nums">{String(slide + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span>
+            </Glass>
+          </div>
+          <div className="hidden grid-cols-2 gap-3 lg:grid">
+            {images.map((src, i) => (
+              <div key={src} className={cn("relative overflow-hidden rounded-[22px] bg-[#f6f6f6]", i === 0 ? "col-span-2 aspect-[4/5]" : "aspect-[2/3]")}>
+                <Image src={src} alt={`${title} ${colorLabel} — foto ${i + 1}`} fill priority={i === 0} sizes={i === 0 ? "55vw" : "28vw"} className="object-cover" />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Info */}
+        <section aria-label="Dettagli prodotto" className="lg:sticky lg:top-28 lg:self-start">
+          <Glass refract interactive className="rounded-[28px] p-6 sm:p-8" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.72)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.5)" }}>
+            <div className="flex gap-1.5">
+              <span className="label rounded-full bg-sky px-2.5 py-1 text-[10px] text-ink">Saldi</span>
+              {sold && <span className="label rounded-full bg-ink px-2.5 py-1 text-[10px] text-white">Sold Out</span>}
+            </div>
+            <h1 className="display mt-4 text-[clamp(2.4rem,4.4vw,4rem)]">{title}</h1>
+            <p className="mt-4 text-xl font-semibold tabular-nums">{page?.price ?? formatPrice(variant.price)}</p>
+            <p className="mt-1 text-[11px] text-muted-foreground">{SHIPPING_NOTE}</p>
+
+            <div className="mt-7">
+              <p className="label text-muted-foreground">Colore · <span className="text-foreground">{colorLabel}</span></p>
+              <div className="mt-3 flex flex-wrap gap-2" role="list">
+                {family.variants.map((v) => (
+                  <Link
+                    key={v.handle}
+                    href={v.url}
+                    scroll={false}
+                    role="listitem"
+                    aria-label={`${v.page?.colorLabel ?? v.color}${v.soldOut ? " (Sold Out)" : ""}`}
+                    aria-current={v.handle === handle ? "true" : undefined}
+                    title={v.page?.colorLabel ?? v.color}
+                    className={cn(
+                      "relative size-8 rounded-full ring-offset-2 ring-offset-white transition-transform hover:scale-110",
+                      v.handle === handle ? "ring-1 ring-ink" : "",
+                      v.soldOut && "opacity-45 after:absolute after:inset-0 after:m-auto after:h-px after:w-[130%] after:-translate-x-[12%] after:rotate-45 after:bg-ink",
+                    )}
+                    style={{ background: v.swatch, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / 0.12), inset 0 1px 1px rgb(255 255 255 / 0.5)" }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-7">
+              <div className="flex items-center justify-between">
+                <p className="label text-muted-foreground">Taglia{size ? <> · <span className="text-foreground">{size}</span></> : null}</p>
+                <SizeGuideLink />
+              </div>
+              <div role="radiogroup" aria-label="Taglia" className={cn("mt-3 grid gap-1.5", sizes.length > 3 ? "grid-cols-6" : "grid-cols-3")}>
+                {sizes.map((s) => {
+                  const off = sold || s.available === false;
+                  return (
+                    <button
+                      key={s.label}
+                      type="button"
+                      role="radio"
+                      aria-checked={size === s.label}
+                      disabled={off}
+                      onClick={() => setSize(s.label)}
+                      className={cn(
+                        "h-11 rounded-full px-1 text-xs transition-colors",
+                        size === s.label ? "bg-ink text-white" : "bg-foreground/5 hover:bg-foreground/10",
+                        off && "cursor-not-allowed text-muted-foreground line-through opacity-50",
+                      )}
+                    >
+                      {s.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              disabled={!size || sold}
+              onClick={() => size && add({ handle: variant.handle, name: title, color: colorLabel, size, price: variant.price, image: variant.front })}
+              className="lg-press mt-6 h-14 w-full rounded-full bg-ink text-[12px] font-semibold uppercase tracking-[0.18em] text-white disabled:opacity-35"
+            >
+              {sold ? "Sold Out" : "Aggiungi al carrello"}
+            </button>
+
+            {description && <p className="mt-8 text-[13px] leading-relaxed text-foreground/80">{description}</p>}
+
+            <dl className="mt-6 divide-y divide-foreground/10 border-y border-foreground/10 text-[12px]">
+              {page?.composition && (
+                <div className="flex justify-between py-3"><dt className="text-muted-foreground">Composizione</dt><dd>{page.composition}</dd></div>
+              )}
+              {page?.madeIn && (
+                <div className="flex justify-between py-3"><dt className="text-muted-foreground">Made in</dt><dd>{page.madeIn}</dd></div>
+              )}
+              {page?.sku && (
+                <div className="flex justify-between py-3"><dt className="text-muted-foreground">SKU</dt><dd className="tabular-nums">{page.sku}</dd></div>
+              )}
+            </dl>
+          </Glass>
+        </section>
+      </div>
+
+      {family.variants.length > 1 && (
+        <section aria-label="Altri colori" className="mt-24">
+          <p className="label text-muted-foreground">{title}</p>
+          <h2 className="display mt-3 text-[clamp(2.4rem,6vw,5rem)]">Altri colori<span className="text-sky">.</span></h2>
+          <div className="no-scrollbar -mx-4 mt-8 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:px-8">
+            {family.variants.filter((v) => v.handle !== handle).map((v) => (
+              <Link key={v.handle} href={v.url} className="group w-[44vw] max-w-[240px] shrink-0 snap-start">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-[radial-gradient(90%_70%_at_50%_38%,#ffffff_0%,#f0efee_60%,#e6e5e3_100%)]">
+                  <Image src={v.front} alt="" fill sizes="240px" className="object-contain p-[7%] transition-transform duration-700 ease-out-quint group-hover:-translate-y-1.5" />
+                  {v.soldOut && <span className="label absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-[10px] text-white">Sold Out</span>}
+                </div>
+                <p className="mt-3 text-[11px] uppercase tracking-[0.04em] text-muted-foreground">{v.page?.colorLabel ?? v.color}</p>
+                <p className="text-[13px] font-semibold tabular-nums">{formatPrice(v.price)}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}

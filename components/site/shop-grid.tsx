@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { Plus, ArrowUpRight } from "lucide-react";
+import { Plus, ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { Glass } from "@/components/ui/liquid-glass";
 import { useCart } from "@/components/site/cart";
 import { CATEGORIES, FAMILIES, formatPrice, type CategoryId, type Family } from "@/lib/catalog";
@@ -25,8 +26,9 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
   return (
     <article className="reveal group relative flex flex-col">
       <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-[radial-gradient(90%_70%_at_50%_38%,#ffffff_0%,#f0efee_60%,#e6e5e3_100%)]">
+        <Link href={v.url} aria-label={`${family.name} ${v.color} — scheda prodotto`} className="absolute inset-0 z-0" />
         {/* "pavimento" con ombra di contatto */}
-        <div aria-hidden className="absolute inset-x-[18%] bottom-[5%] h-[7%] rounded-[50%] bg-ink/25 blur-xl transition-transform duration-700 ease-out-quint group-hover:scale-x-90" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-[18%] bottom-[5%] h-[7%] rounded-[50%] bg-ink/25 blur-xl transition-transform duration-700 ease-out-quint group-hover:scale-x-90" />
         <Image
           key={`${v.handle}-f`}
           src={v.front}
@@ -34,7 +36,7 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
           fill
           priority={priority}
           sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw"
-          className="object-contain p-[6%] transition-[opacity,transform] duration-700 ease-out-quint group-hover:-translate-y-1.5 group-hover:opacity-0 animate-in fade-in"
+          className="pointer-events-none object-contain p-[6%] transition-[opacity,transform] duration-700 ease-out-quint group-hover:-translate-y-1.5 group-hover:opacity-0 animate-in fade-in"
         />
         <Image
           key={`${v.handle}-b`}
@@ -42,20 +44,20 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
           alt=""
           fill
           sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw"
-          className="object-contain p-[6%] opacity-0 transition-[opacity,transform] duration-700 ease-out-quint group-hover:-translate-y-1.5 group-hover:opacity-100"
+          className="pointer-events-none object-contain p-[6%] opacity-0 transition-[opacity,transform] duration-700 ease-out-quint group-hover:-translate-y-1.5 group-hover:opacity-100"
         />
 
-        <div className="absolute left-3 top-3 flex gap-1.5">
+        <div className="pointer-events-none absolute left-3 top-3 flex gap-1.5">
           <span className="label rounded-full bg-sky px-2.5 py-1 text-[10px] text-ink">Saldi</span>
           {v.soldOut && <span className="label rounded-full bg-ink px-2.5 py-1 text-[10px] text-white">Sold Out</span>}
         </div>
 
         {/* quick add in vetro */}
-        <div className="absolute inset-x-3 bottom-3 flex justify-end">
+        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-end">
           <Glass
             refract
             className={cn(
-              "flex items-center overflow-hidden transition-[width,border-radius] duration-500 ease-out-quint",
+              "pointer-events-auto flex items-center overflow-hidden transition-[width,border-radius] duration-500 ease-out-quint",
               picking ? "w-full rounded-[20px]" : "w-12 rounded-full",
             )}
             style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.55)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.3)" }}
@@ -93,7 +95,7 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
 
       <div className="mt-4 flex items-start justify-between gap-3 px-1">
         <div className="min-w-0">
-          <h3 className="text-[13px] font-semibold leading-snug text-foreground">{family.name}</h3>
+          <h3 className="text-[13px] font-semibold leading-snug text-foreground"><Link href={v.url} className="hover:underline underline-offset-4">{family.name}</Link></h3>
           <p className="mt-0.5 text-[11px] uppercase tracking-[0.04em] text-muted-foreground">{v.color}</p>
         </div>
         <p className="text-[13px] font-semibold tabular-nums text-foreground">{formatPrice(v.price)}</p>
@@ -119,9 +121,9 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
         ))}
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 px-1">
-        <a href={v.url} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1 whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
-          Scheda prodotto <ArrowUpRight className="size-3" />
-        </a>
+        <Link href={v.url} className="inline-flex w-fit items-center gap-1 whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground">
+          Scheda prodotto <ArrowRight className="size-3" />
+        </Link>
         <SizeGuideLink className="whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" />
       </div>
     </article>

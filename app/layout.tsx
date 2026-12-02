@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Geist_Mono } from "next/font/google";
 import { GlassDefs } from "@/components/ui/liquid-glass";
+import { CartProvider } from "@/components/site/cart";
+import { Announcement, Header } from "@/components/site/header";
+import { Footer } from "@/components/site/story";
 import "./globals.css";
 
 // Display: grottesco pesante dei poster "Twenty Second" (Archivo, asse wdth per la versione condensata)
@@ -20,7 +23,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="it" className={`${archivo.variable} ${mono.variable} antialiased`}>
       <body>
         <GlassDefs />
-        {children}
+        <CartProvider>
+          <Announcement />
+          <Header />
+          {children}
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );
