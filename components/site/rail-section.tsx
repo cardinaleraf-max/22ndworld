@@ -1,0 +1,91 @@
+"use client";
+
+import * as React from "react";
+import { createPortal } from "react-dom";
+import ClothingRailHero from "@/components/ui/product-rail-gallery";
+import { Glass } from "@/components/ui/liquid-glass";
+import { useCart } from "@/components/site/cart";
+import { RAIL_PIECES, formatPrice } from "@/lib/catalog";
+import { cn } from "@/lib/utils";
+
+const LABELS = { front: "Fronte", back: "Retro", close: "Chiudi", show: "Mostra" };
+
+function BuyBar({ index }: { index: number }) {
+  const piece = RAIL_PIECES[index];
+  const { add } = useCart();
+  const [size, setSize] = React.useState<string | null>(null);
+  if (!piece) return null;
+  const v = piece.variant;
+  return createPortal(
+    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex justify-center px-3 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <Glass refract interactive className="pointer-events-auto flex w-full max-w-[640px] flex-wrap items-center gap-3 rounded-[26px] p-2.5 pl-5 sm:flex-nowrap" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.6)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.4)" }}>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[13px] font-semibold">{v.color}</p>
+          <p className="text-xs text-muted-foreground tabular-nums">{formatPrice(v.price)}</p>
+        </div>
+        <div role="radiogroup" aria-label="Taglia" className="flex gap-1">
+          {piece.family.sizes.map((s) => (
+            <button
+              key={s}
+              type="button"
+              role="radio"
+              aria-checked={size === s}
+              onClick={() => setSize(s)}
+              className={cn("h-10 min-w-10 rounded-full px-2 text-xs transition-colors", size === s ? "bg-ink text-white" : "bg-foreground/5 hover:bg-foreground/10")}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          disabled={!size || v.soldOut}
+          onClick={() => size && add({ handle: v.handle, name: piece.family.name, color: v.color, size, price: v.price, image: v.front })}
+          className="lg-press h-12 w-full rounded-full bg-ink px-6 text-[12px] font-semibold uppercase tracking-[0.16em] text-white disabled:opacity-35 sm:w-auto"
+        >
+          {v.soldOut ? "Sold out" : size ? "Aggiungi" : "Scegli taglia"}
+        </button>
+      </Glass>
+    </div>,
+    document.body,
+  );
+}
+
+export function RailSection() {
+  const [open, setOpen] = React.useState<number | null>(null);
+  return (
+    <section id="rail" className="relative scroll-mt-24 overflow-hidden bg-background pt-28">
+      <div aria-hidden className="tech-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(80%_70%_at_50%_45%,black,transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-[38%] h-[520px] w-[min(1100px,90vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(134_180_214/0.35),transparent)] blur-2xl" />
+
+      <div className="relative mx-auto grid max-w-[1440px] gap-6 px-4 sm:px-8 md:grid-cols-[1fr_auto] md:items-end">
+        <div className="reveal">
+          <p className="label mb-4 text-muted-foreground">First Drop · 10 pezzi sulla rella</p>
+          <h2 className="display text-[clamp(3rem,9vw,8.5rem)]">
+            Sfiora la rella<span className="text-sky">.</span>
+          </h2>
+        </div>
+        <p className="reveal max-w-[34ch] pb-2 text-[13px] leading-relaxed text-muted-foreground">
+          Passa sopra ai capi per girarli, trascina una gruccia, apri un pezzo per vedere il retro. Colori, carattere e street culture.
+        </p>
+      </div>
+
+      <ClothingRailHero
+        items={RAIL_PIECES}
+        hanger="matte"
+        autoplay
+        interval={2400}
+        labels={LABELS}
+        caption="Tutti i colori del First Drop. Ogni secondo conta."
+        onOpenChange={setOpen}
+        className="relative mt-6 bg-transparent! [&>div.-z-10]:hidden"
+        action={
+          <Glass as="a" href="#shop" refract interactive className="lg-press inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.18em]" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.7)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.45)" }}>
+            <span>Acquista il drop</span>
+          </Glass>
+        }
+      />
+      {open !== null && <BuyBar key={open} index={open} />}
+    </section>
+  );
+}

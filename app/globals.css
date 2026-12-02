@@ -1,0 +1,260 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  22ND — design tokens presi dal tema originale (Wokiee, t/9):
+  body #f6f6f6 · titoli #191919 · testo #777777 · bordi #e9e7e7
+  colore brand --primary-color #86b4d6 · font 'SF Mono'
+  + turchese del ricamo logo (#20aec7) campionato dalle foto prodotto
+*/
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-brand);
+  --font-mono: var(--font-brand);
+  --font-display: var(--font-display-stack);
+  --font-heading: var(--font-display-stack);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-sky: var(--brand-sky);
+  --color-sky-deep: var(--brand-sky-deep);
+  --color-signal: var(--brand-signal);
+  --color-ink: var(--brand-ink);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --font-brand: "SF Mono", ui-monospace, var(--font-mono-fallback), monospace;
+  --font-display-stack: var(--font-archivo), "Arial Black", sans-serif;
+
+  --brand-ink: #191919;
+  --brand-sky: #86b4d6;
+  --brand-sky-deep: #5d93bd;
+  --brand-signal: #20aec7;
+
+  --background: #f6f6f6;
+  --foreground: #191919;
+  --card: #ffffff;
+  --card-foreground: #191919;
+  --popover: #ffffff;
+  --popover-foreground: #191919;
+  --primary: #191919;
+  --primary-foreground: #f6f6f6;
+  --secondary: #ecebea;
+  --secondary-foreground: #191919;
+  --muted: #ecebea;
+  --muted-foreground: #777777;
+  --accent: #86b4d6;
+  --accent-foreground: #191919;
+  --destructive: #f8353e;
+  --border: #e9e7e7;
+  --input: #e9e7e7;
+  --ring: #86b4d6;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-brand);
+    font-feature-settings: "ss01", "zero";
+  }
+  ::selection {
+    background: var(--brand-sky);
+    color: var(--brand-ink);
+  }
+}
+
+@layer components {
+/* ---------- Tipografia display (poster della campagna "Twenty Second") ---------- */
+.display {
+  font-family: var(--font-display-stack);
+  font-weight: 900;
+  font-stretch: 78%;
+  font-variation-settings: "wdth" 78;
+  letter-spacing: -0.035em;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+.display-wide {
+  font-family: var(--font-display-stack);
+  font-weight: 800;
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.label {
+  font-family: var(--font-brand);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---------- Liquid glass ----------
+   .lg            contenitore (bordi, ombra)
+   .lg-backdrop   vetro: sfocatura + saturazione dello sfondo, rifrazione SVG su Chromium
+   .lg-rim        riflessi del bordo + luce speculare che segue il puntatore
+*/
+.lg {
+  --lg-blur: 18px;
+  --lg-tint-top: rgb(255 255 255 / 0.34);
+  --lg-tint-bottom: rgb(255 255 255 / 0.12);
+  --lg-rim-a: rgb(255 255 255 / 0.95);
+  --lg-rim-b: rgb(255 255 255 / 0.28);
+  --lg-spec: rgb(255 255 255 / 0.42);
+  --mx: 30%;
+  --my: 0%;
+  position: relative;
+  isolation: isolate;
+  box-shadow:
+    0 18px 40px -18px rgb(25 25 25 / 0.28),
+    0 2px 8px -2px rgb(25 25 25 / 0.1);
+}
+.lg-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+}
+/* lo strato di vetro deborda di 24px: la distorsione non lascia mai bordi "vuoti", il contenitore lo ritaglia */
+.lg-glass {
+  position: absolute;
+  inset: -24px;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(var(--lg-blur)) saturate(185%) brightness(1.04);
+}
+.lg-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--lg-tint-top), var(--lg-tint-bottom));
+}
+html[data-refract] .lg-refract .lg-glass {
+  filter: url(#lg-distort);
+}
+.lg-rim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(140px circle at var(--mx) var(--my), var(--lg-spec), transparent 70%);
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim-a),
+    inset 0 -1px 0.5px var(--lg-rim-b),
+    inset 1px 0 0.5px var(--lg-rim-b),
+    inset -1px 0 0.5px var(--lg-rim-b),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.25),
+    inset 0 -10px 24px -18px rgb(255 255 255 / 0.6);
+}
+.lg-dark {
+  --lg-tint-top: rgb(25 25 25 / 0.42);
+  --lg-tint-bottom: rgb(25 25 25 / 0.22);
+  --lg-rim-a: rgb(255 255 255 / 0.5);
+  --lg-rim-b: rgb(255 255 255 / 0.12);
+  --lg-spec: rgb(255 255 255 / 0.16);
+  color: #fff;
+}
+.lg-sky {
+  --lg-tint-top: rgb(134 180 214 / 0.55);
+  --lg-tint-bottom: rgb(134 180 214 / 0.3);
+}
+.lg-flat {
+  box-shadow: none;
+}
+
+/* bottone vetro: pressione "liquida" */
+.lg-press {
+  transition: transform 0.5s var(--ease-out-quint), box-shadow 0.5s var(--ease-out-quint);
+}
+.lg-press:hover {
+  transform: translateY(-1px) scale(1.015);
+}
+.lg-press:active {
+  transform: scale(0.97);
+  transition-duration: 0.12s;
+}
+
+}
+
+/* ---------- Marquee ---------- */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+}
+
+/* ---------- Comparsa allo scroll ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .parallax-img {
+      animation: parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes parallax {
+  from { transform: translateY(-8%) scale(1.12); }
+  to { transform: translateY(8%) scale(1.12); }
+}
+
+/* griglia tecnica di sfondo */
+.tech-grid {
+  background-image:
+    linear-gradient(to right, rgb(25 25 25 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(25 25 25 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
