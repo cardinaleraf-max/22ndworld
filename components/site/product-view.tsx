@@ -26,6 +26,27 @@ export function ProductView({ familyId, handle }: { familyId: FamilyId; handle: 
   const [size, setSize] = React.useState<string | null>(sizes.length === 1 ? sizes[0].label : null);
   const [slide, setSlide] = React.useState(0);
   const sold = variant.soldOut;
+  const addToCart = () => size && add({ handle: variant.handle, name: title, color: colorLabel, size, price: variant.price, image: variant.front });
+
+  // Mobile: barra d'acquisto fissa in basso finché il pulsante principale non è sullo schermo
+  const ctaRef = React.useRef<HTMLButtonElement>(null);
+  const sizesRef = React.useRef<HTMLDivElement>(null);
+  const [ctaVisible, setCtaVisible] = React.useState(true);
+  const [footerVisible, setFooterVisible] = React.useState(false);
+  React.useEffect(() => {
+    const cta = ctaRef.current;
+    const footer = document.querySelector("footer");
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === cta) setCtaVisible(e.isIntersecting);
+        else setFooterVisible(e.isIntersecting);
+      }
+    });
+    if (cta) io.observe(cta);
+    if (footer) io.observe(footer);
+    return () => io.disconnect();
+  }, []);
+  const showBar = !ctaVisible && !footerVisible;
 
   const onScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const el = e.currentTarget;
@@ -103,7 +124,7 @@ export function ProductView({ familyId, handle }: { familyId: FamilyId; handle: 
                 <p className="label text-muted-foreground">Taglia{size ? <> · <span className="text-foreground">{size}</span></> : null}</p>
                 <SizeGuideLink />
               </div>
-              <div role="radiogroup" aria-label="Taglia" className={cn("mt-3 grid gap-1.5", sizes.length > 3 ? "grid-cols-6" : "grid-cols-3")}>
+              <div ref={sizesRef} role="radiogroup" aria-label="Taglia" className={cn("mt-3 grid scroll-mt-40 gap-1.5", sizes.length > 3 ? "grid-cols-6" : "grid-cols-3")}>
                 {sizes.map((s) => {
                   const off = sold || s.available === false;
                   return (
@@ -128,9 +149,10 @@ export function ProductView({ familyId, handle }: { familyId: FamilyId; handle: 
             </div>
 
             <button
+              ref={ctaRef}
               type="button"
               disabled={!size || sold}
-              onClick={() => size && add({ handle: variant.handle, name: title, color: colorLabel, size, price: variant.price, image: variant.front })}
+              onClick={addToCart}
               className="lg-press mt-6 h-14 w-full rounded-full bg-ink text-[12px] font-semibold uppercase tracking-[0.18em] text-white disabled:opacity-35"
             >
               {sold ? "Sold Out" : "Aggiungi al carrello"}
@@ -154,6 +176,30 @@ export function ProductView({ familyId, handle }: { familyId: FamilyId; handle: 
       </div>
 
       {family.variants.length > 1 && <OtherColors familyId={family.id} handle={handle} title={title} />}
+
+      <div
+        aria-hidden={!showBar}
+        inert={!showBar}
+        className={cn(
+          "pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-3 transition-[opacity,transform] duration-500 ease-out-quint lg:hidden",
+          showBar ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
+        )}
+      >
+        <Glass refract className="pointer-events-auto flex w-full max-w-[520px] items-center gap-3 rounded-full p-1.5 pl-5" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.78)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.6)" }}>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[11px] uppercase tracking-[0.06em] text-muted-foreground">{colorLabel}{size ? ` · ${size}` : ""}</p>
+            <p className="text-[13px] font-semibold tabular-nums">{page?.price ?? formatPrice(variant.price)}</p>
+          </div>
+          <button
+            type="button"
+            disabled={sold}
+            onClick={() => (size ? addToCart() : sizesRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }))}
+            className="lg-press h-12 shrink-0 rounded-full bg-ink px-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-white disabled:opacity-35"
+          >
+            {sold ? "Sold Out" : size ? "Aggiungi" : "Scegli la taglia"}
+          </button>
+        </Glass>
+      </div>
     </main>
   );
 }

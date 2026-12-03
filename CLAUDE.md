@@ -23,7 +23,7 @@ Sito nuovo: Next.js 16 (cacheComponents attivo) + Tailwind 4 + shadcn, pubblicat
 - `app/page.tsx` home: hero, rella 3D, shop, new chapter, about.
 - `app/products/[handle]` 78 schede (handle identici a Shopify). `app/collections/[handle]` all, first-drop, accessories.
 - `app/policies/[slug]` 5 informative; `app/pages/about`, `app/pages/modulo-reso` (invio via email precompilata).
-- `components/ui/product-rail-gallery.tsx` rella da 21st.dev (modificato solo `REST = -42` e larghezza capi foto 0.5).
+- `components/ui/product-rail-gallery.tsx` rella da 21st.dev (modificati `REST = -42`, larghezza capi foto 0.5, gesti touch, dettaglio che lascia spazio alla barra d'acquisto via `--buybar-h`).
 - `lib/catalog.ts` + `lib/catalog.json` + `lib/product-pages.json`: catalogo. `lib/site-info.ts`: azienda, spedizioni, policy.
 - `content/policies/*.md`: testi legali integrali (vuoti: da incollare dall'admin Shopify).
 
@@ -50,3 +50,4 @@ Sito nuovo: Next.js 16 (cacheComponents attivo) + Tailwind 4 + shadcn, pubblicat
 - Scheda prodotto: "Altri colori" in griglia su desktop (tutti visibili), carosello con frecce su mobile.
 - Mobile: altezze schermo fisse (skill schermo-stabile, `--vh`), vetro più leggero su touch (niente distorsione SVG, blur 12px, bottoni card pieni), orologio hero a 12 fps su touch.
 - Rella touch: swipe veloce scorre più capi, effetto elastico ai bordi, il tocco ferma l'autoplay, tocco su capo laterale lo porta al centro e tocco sul centrale lo apre; dettaglio mobile non più coperto dalla barra d'acquisto.
+- Giro ottimizzazione mobile: dettaglio rella dimensionato sull'altezza reale della barra d'acquisto (`--buybar-h`, titolo e Fronte/Retro sempre visibili, anche su iPhone SE); header che sale dopo la barra annunci; card shop con prezzo sotto al nome; scheda prodotto con barra fissa "Scegli la taglia / Aggiungi" su mobile; tabella spedizioni a schede su mobile.

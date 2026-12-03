@@ -93,7 +93,7 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
         </div>
       </div>
 
-      <div className="mt-4 flex items-start justify-between gap-3 px-1">
+      <div className="mt-3.5 flex flex-col gap-1 px-1 sm:mt-4 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
         <div className="min-w-0">
           <h3 className="text-[13px] font-semibold leading-snug text-foreground"><Link href={v.url} className="hover:underline underline-offset-4">{family.name}</Link></h3>
           <p className="mt-0.5 text-[11px] uppercase tracking-[0.04em] text-muted-foreground">{v.color}</p>
@@ -112,7 +112,7 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
             title={x.color}
             onClick={() => { setVi(i); setPicking(false); }}
             className={cn(
-              "relative size-5 rounded-full ring-offset-2 ring-offset-background transition-[box-shadow,transform] hover:scale-110",
+              "relative size-5 rounded-full ring-offset-2 before:absolute before:-inset-1 before:content-[''] ring-offset-background transition-[box-shadow,transform] hover:scale-110",
               i === vi ? "ring-1 ring-ink" : "ring-0",
               x.soldOut && "opacity-45 after:absolute after:inset-0 after:m-auto after:h-px after:w-[130%] after:-translate-x-[12%] after:rotate-45 after:bg-ink",
             )}

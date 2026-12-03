@@ -49,7 +49,21 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
 
       {slug === "shipping-policy" && (
         <section aria-label="Tabella costi e destinazioni" className="mt-12 space-y-6">
-          <Glass refract className="overflow-hidden rounded-[24px]" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.8)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.6)" }}>
+          {/* mobile: una scheda per destinazione (la tabella non entra in larghezza) */}
+          <ul className="space-y-3 md:hidden">
+            {SHIPPING_TABLE.map((r) => (
+              <li key={r.destination}>
+                <Glass refract className="rounded-[22px] p-5 text-[12px]" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.8)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.6)" }}>
+                  <p className="font-semibold leading-relaxed">{r.destination}</p>
+                  <dl className="mt-3 divide-y divide-foreground/10 border-t border-foreground/10 tabular-nums">
+                    <div className="flex justify-between py-2.5"><dt className="text-muted-foreground">Ordine {r.under}</dt><dd>{r.cost}</dd></div>
+                    <div className="flex justify-between pt-2.5"><dt className="text-muted-foreground">Ordine {r.over}</dt><dd className="font-semibold text-sky-deep">Gratis</dd></div>
+                  </dl>
+                </Glass>
+              </li>
+            ))}
+          </ul>
+          <Glass refract className="hidden overflow-hidden rounded-[24px] md:block" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.8)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.6)" }}>
             <div className="no-scrollbar overflow-x-auto">
               <table className="w-full min-w-[560px] text-left text-[12px]">
                 <thead>

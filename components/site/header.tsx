@@ -52,6 +52,14 @@ export function Header() {
   const [heroVisible, setHeroVisible] = React.useState(true);
   const onDark = isHome && heroVisible;
   const [menu, setMenu] = React.useState(false);
+  // superata la barra annunci, l'header sale vicino al bordo (più spazio utile su mobile)
+  const [scrolled, setScrolled] = React.useState(false);
+  React.useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 32);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
 
   React.useEffect(() => {
     const hero = document.getElementById("hero");
@@ -62,7 +70,8 @@ export function Header() {
   }, [isHome]);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-9 z-50 flex justify-center px-3 sm:top-10">
+    <>
+    <div className={cn("pointer-events-none fixed inset-x-0 top-9 z-50 flex justify-center px-3 transition-transform duration-500 ease-out-quint sm:top-10", scrolled && "-translate-y-6 sm:-translate-y-7")}>
       <Glass
         as="header"
         refract
@@ -102,6 +111,7 @@ export function Header() {
           </button>
         </div>
       </Glass>
+    </div>
 
       {menu && (
         <div className="pointer-events-auto fixed inset-0 z-[60] md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
@@ -122,6 +132,6 @@ export function Header() {
           </Glass>
         </div>
       )}
-    </div>
+    </>
   );
 }

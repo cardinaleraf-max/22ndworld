@@ -16,23 +16,35 @@ function BuyBar({ index }: { index: number }) {
   const piece = RAIL_PIECES[index];
   const { add } = useCart();
   const [size, setSize] = React.useState<string | null>(null);
+  const barRef = React.useRef<HTMLDivElement>(null);
+  // altezza reale della barra: il dettaglio della rella lascia questo spazio libero (titolo mai coperto)
+  React.useLayoutEffect(() => {
+    const el = barRef.current;
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty("--buybar-h", `${Math.ceil(el.getBoundingClientRect().height) + 16}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   if (!piece) return null;
   const v = piece.variant;
   return createPortal(
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex justify-center px-3 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <Glass refract interactive className="pointer-events-auto w-full max-w-[680px] rounded-[26px] p-2.5" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.66)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.46)" }}>
-        <div className="flex items-start justify-between gap-3 px-3 pb-2 pt-1.5">
+    <div ref={barRef} className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[60] flex justify-center px-3 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <Glass refract interactive className="pointer-events-auto w-full max-w-[680px] rounded-[24px] p-2 sm:rounded-[26px] sm:p-2.5" style={{ ["--lg-tint-top" as string]: "rgb(255 255 255 / 0.66)", ["--lg-tint-bottom" as string]: "rgb(255 255 255 / 0.46)" }}>
+        <div className="flex items-start justify-between gap-3 px-3 pb-1.5 pt-1">
           <div className="min-w-0">
             <p className="truncate text-[12px] font-semibold uppercase tracking-[0.06em]">{v.color}</p>
             <p className="text-[13px] font-semibold tabular-nums">{formatPrice(v.price)}</p>
-            <p className="text-[10px] text-muted-foreground">{SHIPPING_NOTE}</p>
+            <p className="hidden text-[10px] leading-snug text-muted-foreground sm:block">{SHIPPING_NOTE}</p>
           </div>
           <div className="flex flex-col items-end gap-1.5">
             <SizeGuideLink />
             <Link href={v.url} className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"><span className="sm:hidden">Scheda</span><span className="hidden sm:inline">Scheda completa</span></Link>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+        <p className="-mt-0.5 px-3 pb-2 text-[10px] leading-snug text-muted-foreground sm:hidden">{SHIPPING_NOTE}</p>
+        <div className="flex flex-wrap items-center gap-1.5 sm:flex-nowrap sm:gap-2">
           <div role="radiogroup" aria-label="Taglia" className="flex flex-1 gap-1">
             {piece.family.sizes.map((s) => (
               <button
@@ -41,7 +53,7 @@ function BuyBar({ index }: { index: number }) {
                 role="radio"
                 aria-checked={size === s}
                 onClick={() => setSize(s)}
-                className={cn("h-11 min-w-0 flex-1 rounded-full px-1 text-xs transition-colors", size === s ? "bg-ink text-white" : "bg-foreground/5 hover:bg-foreground/10")}
+                className={cn("h-10 min-w-0 flex-1 rounded-full px-1 text-xs transition-colors sm:h-11", size === s ? "bg-ink text-white" : "bg-foreground/5 hover:bg-foreground/10")}
               >
                 {s}
               </button>
@@ -51,7 +63,7 @@ function BuyBar({ index }: { index: number }) {
             type="button"
             disabled={!size || v.soldOut}
             onClick={() => size && add({ handle: v.handle, name: piece.family.name, color: v.color, size, price: v.price, image: v.front })}
-            className="lg-press h-12 w-full rounded-full bg-ink px-6 text-[12px] font-semibold uppercase tracking-[0.16em] text-white disabled:opacity-35 sm:w-auto"
+            className="lg-press h-11 w-full rounded-full bg-ink px-6 sm:h-12 text-[12px] font-semibold uppercase tracking-[0.16em] text-white disabled:opacity-35 sm:w-auto"
           >
             {v.soldOut ? "Sold Out" : "Aggiungi al carrello"}
           </button>
