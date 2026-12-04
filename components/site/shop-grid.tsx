@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { Plus, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Glass } from "@/components/ui/liquid-glass";
@@ -29,22 +28,21 @@ function ProductCard({ family, priority }: { family: Family; priority?: boolean 
         <Link href={v.url} aria-label={`${family.name} ${v.color} — scheda prodotto`} className="absolute inset-0 z-0" />
         {/* "pavimento" con ombra di contatto */}
         <div aria-hidden className="pointer-events-none absolute inset-x-[18%] bottom-[5%] h-[7%] rounded-[50%] bg-ink/25 blur-xl transition-transform duration-700 ease-out-quint group-hover:scale-x-90" />
-        <Image
+        <img
           key={`${v.handle}-f`}
           src={v.front}
           alt={`${family.name} — ${v.color}, fronte`}
-          fill
-          priority={priority}
-          sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw"
-          className="pointer-events-none object-contain p-[6%] transition-[opacity,transform] duration-700 ease-out-quint group-hover:-translate-y-1.5 group-hover:opacity-0 animate-in fade-in"
+          {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
+          decoding="async"
+          className="pointer-events-none absolute inset-0 size-full object-contain p-[6%] transition-[opacity,transform] duration-700 ease-out-quint group-hover:-translate-y-1.5 group-hover:opacity-0 animate-in fade-in"
         />
-        <Image
+        <img
           key={`${v.handle}-b`}
           src={v.back}
           alt=""
-          fill
-          sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw"
-          className="pointer-events-none object-contain p-[6%] opacity-0 transition-[opacity,transform] duration-700 ease-out-quint group-hover:-translate-y-1.5 group-hover:opacity-100"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 size-full object-contain p-[6%] opacity-0 transition-[opacity,transform] duration-700 ease-out-quint group-hover:-translate-y-1.5 group-hover:opacity-100"
         />
 
         <div className="pointer-events-none absolute left-3 top-3 flex gap-1.5">
@@ -188,7 +186,7 @@ export function ShopGrid({
         </div>
 
         <div className="mt-14 grid grid-cols-2 gap-x-3 gap-y-12 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4">
-          {list.map((f, i) => <ProductCard key={f.id} family={f} priority={i < 4} />)}
+          {list.map((f, i) => <ProductCard key={f.id} family={f} priority={Heading === "h1" && i < 4} />)}
         </div>
       </div>
     </section>

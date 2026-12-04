@@ -167,7 +167,7 @@ function CartDrawer() {
           {lines.map((line) => (
             <li key={line.key} className="flex gap-3 rounded-2xl bg-white/55 p-2.5">
               <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-gradient-to-b from-white to-[#eceaea]">
-                <img src={line.image} alt="" className="absolute inset-0 size-full object-contain p-1.5 drop-shadow-[0_6px_8px_rgb(0_0_0/0.15)]" />
+                <img src={line.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-contain p-1.5 drop-shadow-[0_6px_8px_rgb(0_0_0/0.15)]" />
               </div>
               <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5">
                 <div>

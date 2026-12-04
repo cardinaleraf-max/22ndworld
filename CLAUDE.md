@@ -31,6 +31,8 @@ Sito nuovo: Next.js 16 (cacheComponents attivo) + Tailwind 4 + shadcn, pubblicat
 - `data/pages-*.{json,tsv}`: dati letti dalle 78 schede (colore, SKU, taglie, composizione, made in, galleria).
 - `download_assets.py` → `.assets-raw/` (non versionato). `process_assets.py` + `cutout.py` → ritagli senza aloni
   (`public/products`, `public/rail`). `build_product_pages.py` → `public/gallery` + `lib/product-pages.json`.
+- `optimize-images.mjs` (sharp): `public/brand` jpg/png → WebP, originali in `archive/brand-originals/`.
+- **Immagini: mai `next/image`** (`images.unoptimized: true`): solo `<img>` da `/public`, già WebP. `fetchPriority="high"` solo sopra la piega, il resto `loading="lazy"`. Account Vercel Hobby: limite 5.000 trasformazioni/mese.
 - `archive_originals.py` → `archive/originals/`: **tutte le foto originali a piena risoluzione** (backup permanente).
 
 ## Da fare / aperto
@@ -51,3 +53,4 @@ Sito nuovo: Next.js 16 (cacheComponents attivo) + Tailwind 4 + shadcn, pubblicat
 - Mobile: altezze schermo fisse (skill schermo-stabile, `--vh`), vetro più leggero su touch (niente distorsione SVG, blur 12px, bottoni card pieni), orologio hero a 12 fps su touch.
 - Rella touch: swipe veloce scorre più capi, effetto elastico ai bordi, il tocco ferma l'autoplay, tocco su capo laterale lo porta al centro e tocco sul centrale lo apre; dettaglio mobile non più coperto dalla barra d'acquisto.
 - Giro ottimizzazione mobile: dettaglio rella dimensionato sull'altezza reale della barra d'acquisto (`--buybar-h`, titolo e Fronte/Retro sempre visibili, anche su iPhone SE); header che sale dopo la barra annunci; card shop con prezzo sotto al nome; scheda prodotto con barra fissa "Scegli la taglia / Aggiungi" su mobile; tabella spedizioni a schede su mobile.
+- Vercel Image Optimization a zero: tolto `next/image` (3.358 trasformazioni in 3 giorni da shop/schede/gallerie), `<img>` statici, brand in WebP (2,97 → 1,14 MB).

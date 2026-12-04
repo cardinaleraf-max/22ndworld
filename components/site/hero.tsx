@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Glass } from "@/components/ui/liquid-glass";
 
@@ -31,13 +30,14 @@ function Timecode() {
 export function Hero() {
   return (
     <section id="hero" className="relative isolate flex min-h-[calc(var(--vh)*100)] flex-col justify-end overflow-hidden bg-ink text-white">
-      <Image
-        src="/brand/hero-wall.jpg"
+      <img
+        src="/brand/hero-wall.webp"
         alt="Campagna Twenty Second: poster su un muro con capi 22ND in tutti i colori"
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover object-[50%_40%]"
+        width={1672}
+        height={941}
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 -z-20 size-full object-cover object-[50%_40%]"
       />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(25_25_25/0.55)_0%,rgb(25_25_25/0.2)_45%,transparent_70%)]" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(25_25_25/0.55)_0%,rgb(25_25_25/0.05)_28%,rgb(25_25_25/0.15)_52%,rgb(25_25_25/0.88)_100%)]" />

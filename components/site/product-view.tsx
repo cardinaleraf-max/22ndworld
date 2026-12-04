@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { Glass } from "@/components/ui/liquid-glass";
@@ -68,7 +67,7 @@ export function ProductView({ familyId, handle }: { familyId: FamilyId; handle: 
             <div className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-[22px]" onScroll={onScroll}>
               {images.map((src, i) => (
                 <div key={src} className="relative aspect-[2/3] w-full shrink-0 snap-center bg-[#f6f6f6]">
-                  <Image src={src} alt={`${title} ${colorLabel} — foto ${i + 1}`} fill priority={i === 0} sizes="100vw" className="object-cover" />
+                  <img src={src} alt={`${title} ${colorLabel} — foto ${i + 1}`} {...(i === 0 ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} decoding="async" className="absolute inset-0 size-full object-cover" />
                 </div>
               ))}
             </div>
@@ -79,7 +78,7 @@ export function ProductView({ familyId, handle }: { familyId: FamilyId; handle: 
           <div className="hidden grid-cols-2 gap-3 lg:grid">
             {images.map((src, i) => (
               <div key={src} className={cn("relative overflow-hidden rounded-[22px] bg-[#f6f6f6]", i === 0 ? "col-span-2 aspect-[4/5]" : "aspect-[2/3]")}>
-                <Image src={src} alt={`${title} ${colorLabel} — foto ${i + 1}`} fill priority={i === 0} sizes={i === 0 ? "55vw" : "28vw"} className="object-cover" />
+                <img src={src} alt={`${title} ${colorLabel} — foto ${i + 1}`} {...(i === 0 ? { fetchPriority: "high" as const } : { loading: "lazy" as const })} decoding="async" className="absolute inset-0 size-full object-cover" />
               </div>
             ))}
           </div>
@@ -250,7 +249,7 @@ function OtherColors({ familyId, handle, title }: { familyId: FamilyId; handle: 
         {others.map((v) => (
           <Link key={v.handle} href={v.url} className="group w-[42vw] max-w-[240px] shrink-0 snap-start md:w-auto md:max-w-none">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-[radial-gradient(90%_70%_at_50%_38%,#ffffff_0%,#f0efee_60%,#e6e5e3_100%)]">
-              <Image src={v.front} alt="" fill sizes="(min-width:1280px) 16vw, (min-width:768px) 25vw, 42vw" className="object-contain p-[7%] transition-transform duration-700 ease-out-quint group-hover:-translate-y-1.5" />
+              <img src={v.front} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-contain p-[7%] transition-transform duration-700 ease-out-quint group-hover:-translate-y-1.5" />
               {v.soldOut && <span className="label absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 text-[10px] text-white">Sold Out</span>}
             </div>
             <p className="mt-3 text-[11px] uppercase tracking-[0.04em] text-muted-foreground">{v.page?.colorLabel ?? v.color}</p>

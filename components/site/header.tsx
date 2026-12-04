@@ -21,7 +21,7 @@ export function Logo({ className }: { className?: string }) {
       role="img"
       aria-label="22nd"
       className={cn("block aspect-[3000/1216] bg-current", className)}
-      style={{ WebkitMask: "url(/brand/logo-22nd-dark.png) center / contain no-repeat", mask: "url(/brand/logo-22nd-dark.png) center / contain no-repeat" }}
+      style={{ WebkitMask: "url(/brand/logo-22nd-dark.webp) center / contain no-repeat", mask: "url(/brand/logo-22nd-dark.webp) center / contain no-repeat" }}
     />
   );
 }

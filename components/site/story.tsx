@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Glass } from "@/components/ui/liquid-glass";
 import { Logo } from "@/components/site/header";
@@ -12,12 +11,14 @@ export function NewChapter() {
   return (
     <section className="relative isolate overflow-hidden bg-ink px-3 py-3 sm:px-4">
       <div className="relative min-h-[calc(var(--vh)*88)] overflow-hidden rounded-[32px]">
-        <Image
-          src="/brand/new-chapter.jpg"
+        <img
+          src="/brand/new-chapter.webp"
           alt="Poster Twenty Second con hoodie bordeaux, tenuto davanti a un muro di graffiti"
-          fill
-          sizes="100vw"
-          className="parallax-img object-cover object-[50%_30%]"
+          width={1672}
+          height={941}
+          loading="lazy"
+          decoding="async"
+          className="parallax-img absolute inset-0 size-full object-cover object-[50%_30%]"
         />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(25_25_25/0.15),rgb(25_25_25/0)_40%,rgb(25_25_25/0.35))]" />
         <div className="absolute inset-0 flex items-end justify-end p-3 sm:p-6 lg:p-10">
